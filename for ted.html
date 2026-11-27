@@ -1,0 +1,4045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ted Morrissey — Novelist, Poet, Scholar, Educator, Theorist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. Warm Light-Brownish Parchment Palette & Design Tokens
+       ========================================================================== */
+    :root {
+      /* Richer light-brownish antique paper tones (slightly deeper than ivory) */
+      --bg: #e3d7c3;
+      --bg-deep: #d7c8b0;
+      --paper: #ece2d0;
+      --paper-warm: #f2eadb;
+      --paper-edge: #d8cab3;
+      --ink: #1c1815;
+      --muted: #564c42;
+      --red: #8e1b2a;
+      --red-bright: #b42336;
+      --red-soft: rgba(142, 27, 42, 0.11);
+      --yellow-hl: rgba(245, 206, 54, 0.72);
+      --yellow-hl-strong: rgba(244, 198, 36, 0.88);
+      --blue-ink: #1e4b63;
+      --sage-ink: #2c5442;
+      --ochre-ink: #825216;
+      --lines: #c2b299;
+      --ruled-line: rgba(142, 27, 42, 0.14);
+      --shadow-paper: 0 22px 46px -14px rgba(42, 31, 18, 0.26), 0 6px 16px -4px rgba(42, 31, 18, 0.14);
+      --header-bg: rgba(227, 215, 195, 0.9);
+      --dark-surface: #171311;
+      --dark-surface-2: #211b18;
+      --dark-ink: #ede4d5;
+      --dark-red: #dc5b6f;
+
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-script: 'Mrs Saint Delafield', 'Brush Script MT', cursive;
+
+      --container: 1340px;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Optional Lamp / Night Study Mode */
+    :root[data-theme="dark"] {
+      --bg: #151210;
+      --bg-deep: #0f0d0b;
+      --paper: #201b17;
+      --paper-warm: #27211c;
+      --paper-edge: #2f2822;
+      --ink: #ede4d5;
+      --muted: #ab9e8e;
+      --red: #dc5b6f;
+      --red-bright: #ea7184;
+      --red-soft: rgba(220, 91, 111, 0.16);
+      --yellow-hl: rgba(214, 169, 44, 0.34);
+      --yellow-hl-strong: rgba(226, 180, 48, 0.46);
+      --blue-ink: #7eb8d6;
+      --sage-ink: #83c4a6;
+      --ochre-ink: #e0b065;
+      --lines: #3c332b;
+      --ruled-line: rgba(237, 228, 213, 0.08);
+      --shadow-paper: 0 24px 54px -12px rgba(0, 0, 0, 0.68), 0 8px 20px -4px rgba(0, 0, 0, 0.5);
+      --header-bg: rgba(21, 18, 16, 0.9);
+    }
+
+    /* ==========================================================================
+       2. Reset, Base & Full-Screen Textured Brownish Paper Canvas
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--bg);
+      /* Layered organic brownish paper mottling + warm vignette — NO full-page lines */
+      background-image:
+        radial-gradient(ellipse at 18% 12%, rgba(255, 249, 238, 0.38) 0%, transparent 48%),
+        radial-gradient(ellipse at 84% 36%, rgba(168, 144, 108, 0.22) 0%, transparent 52%),
+        radial-gradient(ellipse at 26% 74%, rgba(162, 138, 102, 0.2) 0%, transparent 55%),
+        radial-gradient(circle at 50% 50%, transparent 58%, rgba(92, 72, 46, 0.16) 100%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    ::selection {
+      background: var(--yellow-hl-strong);
+      color: #1c1815;
+    }
+
+    /* SVG Fractal Noise Paper Fiber Overlay across entire viewport */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 997;
+      opacity: 0.26;
+      mix-blend-mode: multiply;
+    }
+
+    :root[data-theme="dark"] .paper-grain-overlay {
+      opacity: 0.14;
+      mix-blend-mode: screen;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.75rem;
+      background: var(--red);
+      color: #f5f4ef;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      z-index: 300;
+    }
+
+    .skip-link:focus {
+      left: 0.75rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-inline: clamp(1.15rem, 3.2vw, 2.5rem);
+    }
+
+    /* ==========================================================================
+       3. Yellow Highlighter Pen, Colored Ink & Archival Accents
+       ========================================================================== */
+    .hl-yellow {
+      background-image: linear-gradient(
+        104deg,
+        transparent 0.8%,
+        var(--yellow-hl) 2.2%,
+        var(--yellow-hl-strong) 50%,
+        var(--yellow-hl) 97%,
+        transparent 99.2%
+      );
+      background-repeat: no-repeat;
+      background-size: 0% 88%;
+      background-position: 0 72%;
+      padding: 0.04em 0.24em;
+      margin-inline: -0.1em;
+      border-radius: 3px 9px 4px 8px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background-size 1.05s var(--ease-out-expo) 0.18s;
+    }
+
+    .is-visible .hl-yellow,
+    .hl-yellow.is-lit {
+      background-size: 100% 88%;
+    }
+
+    .ink-red { color: var(--red); }
+    .ink-blue { color: var(--blue-ink); }
+    .ink-sage { color: var(--sage-ink); }
+    .ink-ochre { color: var(--ochre-ink); }
+
+    .margin-note {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.04rem;
+      color: var(--red);
+      transform: rotate(-2.5deg);
+      letter-spacing: 0.01em;
+    }
+
+    .script-note {
+      font-family: var(--font-script);
+      font-size: 2.2rem;
+      line-height: 1;
+      color: var(--red);
+      display: inline-block;
+      transform: rotate(-4deg);
+    }
+
+    /* Hand-drawn SVG circled word */
+    .circled-word {
+      position: relative;
+      display: inline-block;
+      font-style: italic;
+      color: var(--red);
+      padding-inline: 0.16em;
+    }
+
+    .circled-word svg {
+      position: absolute;
+      left: -8%;
+      top: -12%;
+      width: 116%;
+      height: 126%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .circled-word path {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      transition: stroke-dashoffset 1.2s var(--ease-out-expo) 0.3s;
+    }
+
+    .is-visible .circled-word path {
+      stroke-dashoffset: 0;
+    }
+
+    /* Decorative Archival Watermarks & Corner Stamps filling empty margins */
+    .bg-coffee-ring {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 6px solid rgba(118, 84, 48, 0.09);
+      box-shadow: inset 0 0 18px rgba(118, 84, 48, 0.07), 0 0 12px rgba(118, 84, 48, 0.06);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-folio-stamp {
+      position: absolute;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(86, 76, 66, 0.42);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    /* Brass Paperclip CSS detail */
+    .brass-clip {
+      position: absolute;
+      top: -12px;
+      right: 22px;
+      width: 18px;
+      height: 44px;
+      border: 2.5px solid #b58d3d;
+      border-radius: 10px;
+      box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+      z-index: 5;
+      transform: rotate(6deg);
+    }
+
+    .brass-clip::after {
+      content: "";
+      position: absolute;
+      inset: 4px 3px 6px 3px;
+      border: 2px solid #9c762b;
+      border-radius: 8px;
+    }
+
+    /* Smooth Scroll Reveal Choreography */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-child {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+    }
+
+    .is-visible .stagger-child {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .is-visible .stagger-child:nth-child(1) { transition-delay: 0.05s; }
+    .is-visible .stagger-child:nth-child(2) { transition-delay: 0.13s; }
+    .is-visible .stagger-child:nth-child(3) { transition-delay: 0.21s; }
+    .is-visible .stagger-child:nth-child(4) { transition-delay: 0.29s; }
+    .is-visible .stagger-child:nth-child(5) { transition-delay: 0.37s; }
+    .is-visible .stagger-child:nth-child(6) { transition-delay: 0.45s; }
+
+    /* ==========================================================================
+       4. Sticky Header + Scroll-Driven Ink Ribbon & Pen Nib
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--lines);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .scroll-ink-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      pointer-events: none;
+    }
+
+    .scroll-ink-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red), var(--yellow-hl-strong) 70%, var(--red));
+      position: relative;
+      transition: width 0.08s linear;
+    }
+
+    .scroll-ink-nib {
+      position: absolute;
+      right: -7px;
+      top: -6px;
+      width: 14px;
+      height: 14px;
+      color: var(--red);
+      transform: rotate(35deg);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4.5rem;
+      padding-block: 0.5rem;
+    }
+
+    .seal-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .wax-seal {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #b6283b 0%, var(--red) 62%, #5e0e19 100%);
+      box-shadow:
+        inset 0 0 0 3px rgba(245, 244, 239, 0.24),
+        inset 0 2px 5px rgba(255, 255, 255, 0.28),
+        0 4px 10px rgba(42, 31, 18, 0.28);
+      display: grid;
+      place-items: center;
+      color: #f5f4ef;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: 0.06em;
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .seal-logo:hover .wax-seal {
+      transform: rotate(-10deg) scale(1.06);
+    }
+
+    .seal-caption {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--muted);
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .seal-caption {
+        display: inline;
+      }
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(0.65rem, 1.8vw, 1.5rem);
+    }
+
+    .main-nav a {
+      font-size: 0.81rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-block: 0.25rem;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+
+    .main-nav a:hover,
+    .main-nav a:focus-visible {
+      color: var(--ink);
+    }
+
+    .main-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--paper-warm);
+      border: 1px solid var(--lines);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      flex-shrink: 0;
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--red);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle svg {
+      width: 0.95rem;
+      height: 0.95rem;
+      color: var(--red);
+    }
+
+    .theme-toggle-divider {
+      color: var(--lines);
+    }
+
+    .theme-toggle [data-mode-word] {
+      color: var(--muted);
+    }
+
+    .theme-toggle [data-mode-word].is-current {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    @media (max-width: 780px) {
+      .header-inner {
+        flex-wrap: wrap;
+        padding-block: 0.65rem;
+      }
+
+      .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--lines);
+        gap: 0.35rem;
+      }
+
+      .main-nav a {
+        font-size: 0.72rem;
+      }
+    }
+
+    /* ==========================================================================
+       5. Hero Section — Unlined Brownish Parchment + Corner Ruled Patch + Dhaaga Mini-Notes
+       ========================================================================== */
+    .hero {
+      padding-block: clamp(3rem, 6vw, 5.25rem);
+      border-bottom: 1px solid var(--lines);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: clamp(2.25rem, 4.5vw, 4rem);
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 2.25rem;
+      height: 1.5px;
+      background: var(--red);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(3.7rem, 8.2vw, 6.8rem);
+      line-height: 0.93;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.15rem;
+    }
+
+    .hero-title .surname {
+      display: block;
+      color: var(--red);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero-roles {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      color: var(--ink);
+      margin: 0 0 1.5rem;
+    }
+
+    .hero-roles span {
+      color: var(--red);
+      font-style: italic;
+    }
+
+    .hero-epigraph {
+      margin: 0 0 1.85rem;
+      padding: 1.1rem 1.4rem;
+      background: var(--paper-warm);
+      border: 1px solid var(--lines);
+      border-left: 4px solid var(--red);
+      border-radius: 3px;
+      max-width: 36rem;
+      position: relative;
+      box-shadow: 0 10px 24px -10px rgba(42, 31, 18, 0.18);
+    }
+
+    .hero-epigraph p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.1vw, 1.52rem);
+      line-height: 1.42;
+      margin: 0 0 0.4rem;
+      color: var(--ink);
+    }
+
+    .hero-epigraph cite {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      margin-bottom: 1.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.82rem 1.5rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #f5f4ef;
+      border-color: var(--red);
+      box-shadow: 0 8px 20px -6px rgba(142, 27, 42, 0.48);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-bright);
+    }
+
+    .btn-secondary {
+      background: var(--paper-warm);
+      color: var(--ink);
+      border-color: var(--lines);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .btn-game {
+      background: var(--yellow-hl-strong);
+      color: #1c1815;
+      border-color: rgba(28, 24, 21, 0.22);
+    }
+
+    /* Mini Dhaaga-connected sticky notes strip under hero buttons to fill space richly */
+    .hero-mini-pinboard {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      max-width: 36rem;
+      padding-top: 0.5rem;
+    }
+
+    @media (max-width: 560px) {
+      .hero-mini-pinboard {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-mini-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+      overflow: visible;
+    }
+
+    .mini-sticky {
+      background: #f6e79c;
+      color: #211c16;
+      padding: 0.85rem 0.85rem 0.8rem;
+      border-radius: 2px;
+      box-shadow: 0 8px 18px -6px rgba(42, 31, 18, 0.28);
+      position: relative;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      border-bottom-right-radius: 14px 4px;
+    }
+
+    .mini-sticky:nth-child(2) {
+      background: #f4efe4;
+      transform: rotate(-1.8deg);
+    }
+
+    .mini-sticky:nth-child(3) {
+      background: #f2d4cf;
+      transform: rotate(1.6deg);
+    }
+
+    .mini-sticky:nth-child(4) {
+      background: #f7e695;
+      transform: rotate(-1.2deg);
+    }
+
+    .mini-pin-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e65266, var(--red) 70%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+      margin: 0 auto 0.45rem;
+    }
+
+    .mini-sticky strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      color: #8e1b2a;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Right Side: Unlined Light-Brownish Manuscript Paper with ONLY a small ruled corner patch */
+    .desk-stage {
+      position: relative;
+      max-width: 520px;
+      width: 100%;
+      margin-inline: auto;
+      padding: 1.5rem 0.75rem 3.25rem;
+    }
+
+    .paper-sheet {
+      background-color: var(--paper-warm);
+      border: 1px solid var(--lines);
+      border-radius: 3px;
+      box-shadow: var(--shadow-paper);
+      transition: transform 0.5s var(--ease-out-expo), background-color 0.35s ease;
+    }
+
+    .paper-back {
+      position: absolute;
+      inset: 1.85rem 1.35rem 2.4rem 0.35rem;
+      background-color: var(--paper-edge);
+      transform: rotate(-4.8deg);
+      z-index: 1;
+    }
+
+    .paper-front {
+      position: relative;
+      z-index: 2;
+      transform: rotate(1.6deg);
+      padding: 2.35rem 2.15rem 4rem 2.45rem;
+      min-height: 415px;
+      overflow: hidden;
+      /* Clean unlined brownish paper, with ONLY a small ruled index-patch in the top-left corner */
+      background-image:
+        radial-gradient(circle at 88% 14%, rgba(168, 138, 96, 0.14), transparent 36%),
+        linear-gradient(to bottom, transparent 0, transparent 1.45rem, var(--ruled-line) 1.45rem, var(--ruled-line) 1.52rem, transparent 1.52rem, transparent 2.9rem, var(--ruled-line) 2.9rem, var(--ruled-line) 2.97rem, transparent 2.97rem);
+      background-size: 100% 100%, 42% 4.5rem;
+      background-repeat: no-repeat;
+      background-position: 0 0, 1.8rem 1.35rem;
+    }
+
+    .desk-stage:hover .paper-front {
+      transform: rotate(0.5deg) translateY(-3px);
+    }
+
+    .desk-stage:hover .paper-back {
+      transform: rotate(-6deg);
+    }
+
+    .paper-header-mark {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .paper-red-stamp {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1.5px solid var(--red);
+      padding: 0.18rem 0.55rem;
+      border-radius: 2px;
+      transform: rotate(-2deg);
+    }
+
+    .paper-excerpt {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.38rem;
+      line-height: 1.75;
+      color: var(--ink);
+      margin: 0 0 1.35rem;
+    }
+
+    .paper-margin-callouts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.2rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .signature-block {
+      margin-top: 0.4rem;
+    }
+
+    .signature-name {
+      font-family: var(--font-script);
+      font-size: clamp(3.1rem, 5.4vw, 3.95rem);
+      line-height: 1.02;
+      color: var(--ink);
+      margin: 0;
+      transform: rotate(-3deg);
+      transform-origin: left center;
+      user-select: none;
+    }
+
+    .flourish-svg {
+      width: 245px;
+      height: 36px;
+      margin-top: -0.35rem;
+      overflow: visible;
+    }
+
+    .flourish-path {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-dasharray: 340;
+      stroke-dashoffset: 340;
+      animation: drawFlourish 1.9s var(--ease-out-expo) 0.3s forwards;
+    }
+
+    @keyframes drawFlourish {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .fountain-pen-svg {
+      position: absolute;
+      right: -0.85rem;
+      bottom: -0.1rem;
+      width: clamp(235px, 58%, 295px);
+      height: auto;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 14px 16px rgba(42, 31, 18, 0.34));
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    .highlighter-pen-svg {
+      position: absolute;
+      left: -0.45rem;
+      bottom: 0.35rem;
+      width: clamp(165px, 42%, 205px);
+      height: auto;
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 14px rgba(42, 31, 18, 0.25));
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    .desk-stage:hover .fountain-pen-svg {
+      transform: translate(-5px, -5px) rotate(-2deg);
+    }
+
+    .desk-stage:hover .highlighter-pen-svg {
+      transform: translate(4px, -4px) rotate(2deg);
+    }
+
+    /* ==========================================================================
+       6. Giant Dual Opposite Scrolling Tickers (Left & Right Simultaneously)
+       ========================================================================== */
+    .dual-ticker-wrap {
+      border-bottom: 1px solid var(--lines);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ticker-band {
+      overflow: hidden;
+      padding-block: 1.15rem;
+      display: flex;
+      user-select: none;
+    }
+
+    .ticker-band--top {
+      background: var(--paper-warm);
+      border-bottom: 1px solid var(--lines);
+      color: var(--ink);
+    }
+
+    .ticker-band--bottom {
+      background: var(--dark-surface);
+      color: var(--dark-ink);
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .ticker-track--left {
+      animation: marqueeLeft 38s linear infinite;
+    }
+
+    .ticker-track--right {
+      animation: marqueeRight 42s linear infinite;
+    }
+
+    .dual-ticker-wrap:hover .ticker-track,
+    .dual-ticker-wrap:focus-within .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .ticker-big-item {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      padding-inline: 1.5rem;
+    }
+
+    .ticker-band--bottom .ticker-big-item {
+      font-style: italic;
+    }
+
+    .ticker-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.25px var(--dark-ink);
+    }
+
+    .ticker-crimson {
+      color: var(--dark-red);
+    }
+
+    .ticker-gem {
+      color: var(--red);
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .ticker-band--bottom .ticker-gem {
+      color: var(--dark-red);
+    }
+
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* ==========================================================================
+       7. Shared Section Layout & Editorial Headers
+       ========================================================================== */
+    .section {
+      padding-block: clamp(4rem, 7.5vw, 6.5rem);
+      border-bottom: 1px solid var(--lines);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-header {
+      margin-bottom: clamp(2rem, 4vw, 3.25rem);
+      max-width: 50rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin: 0 0 0.55rem;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2.4rem, 4.6vw, 3.65rem);
+      line-height: 1.08;
+      margin: 0;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--red);
+    }
+
+    .section-subtitle {
+      margin: 0.8rem 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 44rem;
+    }
+
+    /* ==========================================================================
+       8. INTERACTIVE STICKY-NOTE & DHAAGA (STRING) PINBOARD WALL
+       ========================================================================== */
+    .pinboard-section {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(162, 134, 96, 0.14), transparent 72%);
+    }
+
+    .pinboard-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    .pinboard-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--paper-warm);
+      border: 1px solid var(--lines);
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .pinboard-arena {
+      position: relative;
+      width: 100%;
+      min-height: 670px;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 14% 18%, rgba(255, 250, 240, 0.42), transparent 42%),
+        radial-gradient(circle at 86% 82%, rgba(154, 128, 92, 0.22), transparent 46%),
+        /* Only a tiny ruled corner ledger patch in the bottom-right corner */
+        repeating-linear-gradient(to bottom, transparent 0, transparent 1.55rem, var(--ruled-line) 1.55rem, var(--ruled-line) 1.62rem);
+      background-size: 100% 100%, 100% 100%, 240px 135px;
+      background-repeat: no-repeat;
+      background-position: 0 0, 0 0, calc(100% - 1.5rem) calc(100% - 1.5rem);
+      border: 1px solid var(--lines);
+      border-radius: 6px;
+      box-shadow: inset 0 8px 28px rgba(42, 31, 18, 0.14), var(--shadow-paper);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    /* Corner border brackets like an archival mapping table */
+    .pinboard-arena::before {
+      content: "ARCHIVAL THREAD MAP — FOLIO IV";
+      position: absolute;
+      left: 1.25rem;
+      bottom: 1rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    /* SVG layer holding all crimson & cotton twine dhaaga threads */
+    .dhaaga-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .dhaaga-shadow {
+      fill: none;
+      stroke: rgba(34, 22, 12, 0.24);
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+
+    .dhaaga-crimson {
+      fill: none;
+      stroke: #8e1b2a;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+    }
+
+    .dhaaga-twine {
+      fill: none;
+      stroke: #d7b679;
+      stroke-width: 1.35;
+      stroke-dasharray: 5 4;
+      stroke-linecap: round;
+    }
+
+    .sticky-note {
+      position: absolute;
+      width: clamp(205px, 21vw, 250px);
+      padding: 1.35rem 1.15rem 1.2rem;
+      border-radius: 2px;
+      color: #1f1a15;
+      box-shadow:
+        0 14px 26px -8px rgba(38, 26, 14, 0.34),
+        0 3px 8px rgba(38, 26, 14, 0.16);
+      cursor: grab;
+      user-select: none;
+      z-index: 4;
+      transition: box-shadow 0.25s ease, transform 0.2s ease;
+    }
+
+    .sticky-note:active,
+    .sticky-note.is-dragging {
+      cursor: grabbing;
+      z-index: 12;
+      box-shadow:
+        0 24px 40px -8px rgba(38, 26, 14, 0.45),
+        0 6px 14px rgba(38, 26, 14, 0.22);
+    }
+
+    /* Realistic folded bottom-right paper curl */
+    .sticky-note::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, transparent 50%, rgba(42, 31, 18, 0.14) 52%, rgba(255, 255, 255, 0.45) 100%);
+      border-top-left-radius: 4px;
+      pointer-events: none;
+    }
+
+    /* Sticky Note Color Variants */
+    .sticky-yellow {
+      background: linear-gradient(165deg, #f9eb9f 0%, #f1dc74 100%);
+    }
+
+    .sticky-kraft {
+      background: linear-gradient(165deg, #efe4cf 0%, #e1d1b3 100%);
+    }
+
+    .sticky-rose {
+      background: linear-gradient(165deg, #f5dad5 0%, #e9c2bb 100%);
+    }
+
+    .sticky-sage {
+      background: linear-gradient(165deg, #dfeadc 0%, #cbd9c7 100%);
+    }
+
+    .sticky-blue {
+      background: linear-gradient(165deg, #dce8ef 0%, #c6d7e2 100%);
+    }
+
+    /* Masking Tape Strip on select sticky notes */
+    .tape-strip {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 68px;
+      height: 19px;
+      background: rgba(246, 238, 216, 0.72);
+      border-left: 1px dashed rgba(140, 120, 90, 0.35);
+      border-right: 1px dashed rgba(140, 120, 90, 0.35);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      pointer-events: none;
+    }
+
+    /* 3D Pushpin where the Dhaaga knots onto each sticky note */
+    .pushpin {
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff6b7f 0%, #9b1b2c 62%, #4a0a13 100%);
+      box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.42),
+        inset 0 1px 2px rgba(255, 255, 255, 0.55);
+      z-index: 8;
+    }
+
+    .pushpin--brass {
+      background: radial-gradient(circle at 35% 30%, #ffe89e 0%, #b88b32 65%, #5e4310 100%);
+    }
+
+    .sticky-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8e1b2a;
+      margin: 0.35rem 0 0.3rem;
+      display: block;
+    }
+
+    .sticky-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.24rem;
+      line-height: 1.2;
+      margin: 0 0 0.4rem;
+      color: #191512;
+    }
+
+    .sticky-body {
+      font-size: 0.86rem;
+      line-height: 1.48;
+      margin: 0;
+      color: #362e26;
+    }
+
+    @media (max-width: 860px) {
+      .pinboard-arena {
+        min-height: 980px;
+      }
+      .sticky-note {
+        width: 185px;
+        padding: 1.2rem 0.95rem 1rem;
+      }
+    }
+
+    /* ==========================================================================
+       9. The Newest Book (3D Tilt Cover + Yellow Highlight + Marginalia)
+       ========================================================================== */
+    .latest-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 330px) 1fr;
+      gap: clamp(2.5rem, 5.5vw, 4.75rem);
+      align-items: start;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 840px) {
+      .latest-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .book-mockup-wrap {
+      max-width: 320px;
+      width: 100%;
+      margin-inline: auto;
+      perspective: 1100px;
+    }
+
+    .css-book-cover {
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      position: relative;
+      border-radius: 3px 8px 8px 3px;
+      background:
+        radial-gradient(circle at 75% 20%, rgba(142, 27, 42, 0.45), transparent 55%),
+        linear-gradient(155deg, #1b2836 0%, #101821 58%, #21141a 100%);
+      color: #f2ede2;
+      padding: 1.75rem 1.5rem 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow:
+        -8px 10px 24px rgba(42, 31, 18, 0.34),
+        16px 22px 42px -8px rgba(42, 31, 18, 0.5),
+        inset 0 0 0 1px rgba(242, 237, 226, 0.16);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+    }
+
+    .css-book-cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg,
+          rgba(255, 255, 255, 0.16) 0%,
+          rgba(0, 0, 0, 0.5) 3.5%,
+          rgba(255, 255, 255, 0.09) 5.5%,
+          transparent 9%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 3px);
+      pointer-events: none;
+    }
+
+    .css-book-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0.75rem 0.75rem 0.75rem 1.15rem;
+      border: 1px solid rgba(216, 194, 152, 0.42);
+      pointer-events: none;
+    }
+
+    .cover-top {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding-top: 0.35rem;
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 2.15rem;
+      line-height: 1.02;
+      letter-spacing: 0.02em;
+      margin: 0 0 0.65rem;
+      color: #f6f1e6;
+    }
+
+    .cover-title span {
+      display: block;
+      font-style: italic;
+      color: #e89ba7;
+    }
+
+    .cover-rule {
+      width: 2.6rem;
+      height: 1px;
+      background: rgba(216, 194, 152, 0.65);
+      margin: 0 auto 0.65rem;
+    }
+
+    .cover-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.35;
+      color: #d6cfc0;
+      margin: 0;
+    }
+
+    .cover-emblem {
+      position: relative;
+      z-index: 1;
+      width: 4.6rem;
+      height: 4.6rem;
+      margin: 0 auto;
+      color: #d8c298;
+      opacity: 0.9;
+    }
+
+    .cover-author {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e9e4d8;
+      margin: 0;
+      padding-bottom: 0.25rem;
+    }
+
+    .latest-details h3 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+      line-height: 1.15;
+      margin: 0 0 0.55rem;
+    }
+
+    .latest-details h3 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--red);
+    }
+
+    .latest-form-note {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 0 0 1.65rem;
+    }
+
+    .sonnet-pullquote {
+      background: var(--paper-warm);
+      border: 1px solid var(--lines);
+      border-left: 4px solid var(--red);
+      padding: 1.55rem 1.8rem;
+      margin: 0 0 1.75rem;
+      border-radius: 3px;
+      position: relative;
+      box-shadow: 0 12px 26px -12px rgba(42, 31, 18, 0.2);
+    }
+
+    .sonnet-pullquote p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.38rem, 2.4vw, 1.75rem);
+      line-height: 1.45;
+      margin: 0 0 0.65rem;
+      color: var(--ink);
+    }
+
+    .sonnet-annotation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .spanish-edition {
+      font-size: 1.04rem;
+      color: var(--ink);
+      margin: 0 0 1.85rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--lines);
+    }
+
+    .spanish-edition em {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .badges-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.85rem;
+      font-weight: 700;
+    }
+
+    .award-badges {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .award-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--paper-warm);
+      border: 1px solid var(--lines);
+      border-radius: 3px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: transform 0.25s var(--ease-spring), border-color 0.25s ease;
+    }
+
+    .award-badge:hover {
+      transform: translateY(-2px);
+      border-color: var(--red);
+    }
+
+    .award-badge::before {
+      content: "✦";
+      color: var(--red);
+      font-size: 0.8rem;
+    }
+
+    /* ==========================================================================
+       10. The Shelf (14 Interactive Book Spines)
+       ========================================================================== */
+    .bookcase {
+      background:
+        radial-gradient(ellipse at top, rgba(255, 255, 255, 0.05), transparent 65%),
+        linear-gradient(180deg, #120f0d 0%, #1d1714 100%);
+      border: 1px solid #352b24;
+      border-radius: 4px;
+      padding: 2.5rem 1.5rem 0;
+      box-shadow: inset 0 14px 32px rgba(0, 0, 0, 0.62);
+      position: relative;
+      z-index: 2;
+    }
+
+    .shelf-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-top: 1.75rem;
+      padding-inline: 0.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: #6b5848 #171310;
+    }
+
+    .shelf-scroll::-webkit-scrollbar { height: 7px; }
+    .shelf-scroll::-webkit-scrollbar-track { background: #171310; }
+    .shelf-scroll::-webkit-scrollbar-thumb { background: #6b5848; border-radius: 4px; }
+
+    .spines-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 7px;
+      min-width: 820px;
+      padding-bottom: 2px;
+    }
+
+    .book-spine {
+      appearance: none;
+      border: none;
+      border-radius: 3px 3px 1px 1px;
+      width: 50px;
+      flex: 1 0 48px;
+      max-width: 64px;
+      background-color: var(--spine-bg, #26323e);
+      color: #f1ece1;
+      padding: 0.9rem 0.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      box-shadow:
+        inset 3px 0 6px rgba(255, 255, 255, 0.14),
+        inset -3px 0 7px rgba(0, 0, 0, 0.45),
+        2px 0 6px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.3s ease, filter 0.25s ease;
+    }
+
+    .book-spine::before,
+    .book-spine::after {
+      content: "";
+      width: 72%;
+      height: 2px;
+      border-top: 1px solid rgba(226, 204, 162, 0.48);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .book-spine:hover {
+      transform: translateY(-11px);
+      filter: brightness(1.1);
+    }
+
+    .book-spine.is-selected {
+      transform: translateY(-24px) rotate(-1.5deg);
+      box-shadow:
+        inset 3px 0 6px rgba(255, 255, 255, 0.2),
+        inset -3px 0 7px rgba(0, 0, 0, 0.45),
+        0 16px 28px rgba(0, 0, 0, 0.7),
+        0 0 0 2px #f6d94c;
+      z-index: 2;
+    }
+
+    .spine-title {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      text-align: center;
+      max-height: calc(100% - 26px);
+      overflow: hidden;
+      padding-block: 0.35rem;
+    }
+
+    .shelf-ledge {
+      height: 18px;
+      margin-inline: -1.5rem;
+      background: linear-gradient(180deg, #473225 0%, #2e2017 55%, #1c130e 100%);
+      border-top: 1px solid #6b4e3c;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.38);
+    }
+
+    .shelf-note {
+      margin-top: 1.5rem;
+      background: var(--paper-warm);
+      border: 1px solid var(--lines);
+      border-left: 4px solid var(--red);
+      border-radius: 3px;
+      padding: 1.5rem 1.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .shelf-note-meta {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin: 0 0 0.3rem;
+      font-weight: 700;
+    }
+
+    .shelf-note-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.5rem, 2.7vw, 2rem);
+      line-height: 1.2;
+      margin: 0 0 0.45rem;
+      color: var(--ink);
+    }
+
+    .shelf-note-body {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 48rem;
+    }
+
+    .shelf-note-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--red);
+      border-bottom: 1.5px solid var(--red);
+      padding-bottom: 0.15rem;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       11. Writer's Parlor — Interactive Literary Games
+       ========================================================================== */
+    .game-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .game-tab {
+      background: var(--paper-warm);
+      border: 1px solid var(--lines);
+      border-radius: 3px;
+      padding: 0.65rem 1.2rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.25s ease;
+    }
+
+    .game-tab:hover {
+      border-color: var(--red);
+      color: var(--ink);
+    }
+
+    .game-tab.is-active {
+      background: var(--red);
+      color: #f5f4ef;
+      border-color: var(--red);
+      box-shadow: 0 8px 18px -6px rgba(142, 27, 42, 0.45);
+    }
+
+    .game-board {
+      background: var(--paper-warm);
+      border: 1px solid var(--lines);
+      border-radius: 4px;
+      box-shadow: var(--shadow-paper);
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      position: relative;
+      z-index: 2;
+    }
+
+    .game-panel {
+      display: none;
+      animation: fadePanel 0.45s var(--ease-out-expo);
+    }
+
+    .game-panel.is-active {
+      display: block;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .game-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--lines);
+    }
+
+    .game-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--yellow-hl-strong);
+      color: #1c1815;
+      padding: 0.32rem 0.8rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .game-score-readout {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .game-score-readout span {
+      color: var(--red);
+    }
+
+    .manuscript-sheet {
+      background-color: var(--paper);
+      border: 1px solid var(--lines);
+      border-left: 3px solid var(--red);
+      padding: 1.65rem 1.85rem;
+      border-radius: 3px;
+      margin-bottom: 1.35rem;
+    }
+
+    .editor-sentence {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 2.5vw, 1.8rem);
+      line-height: 1.65;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .proof-token {
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px dashed var(--lines);
+      padding: 0 0.2em;
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      border-radius: 3px;
+      transition: background-color 0.2s ease;
+    }
+
+    .proof-token:hover {
+      background: var(--red-soft);
+      border-bottom-color: var(--red);
+    }
+
+    .proof-token.is-wrong {
+      animation: shakeToken 0.35s ease;
+      background: rgba(142, 27, 42, 0.18);
+    }
+
+    .proof-token.is-fixed {
+      background: var(--yellow-hl-strong);
+      color: #1c1815;
+      border-bottom: 2px solid var(--red);
+      font-style: italic;
+      font-weight: 600;
+      padding-inline: 0.35em;
+    }
+
+    @keyframes shakeToken {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .editor-feedback {
+      min-height: 1.6rem;
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+    }
+
+    .editor-feedback strong {
+      color: var(--red);
+    }
+
+    .sonnet-stanza-box {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2.3vw, 1.68rem);
+      line-height: 1.75;
+      padding: 1.35rem 1.6rem;
+      background: var(--paper);
+      border-left: 3px solid var(--red);
+      border-radius: 3px;
+      margin-bottom: 1.35rem;
+    }
+
+    .sonnet-stanza-box p { margin: 0; }
+
+    .sonnet-blank-line {
+      color: var(--red);
+      font-style: italic;
+      border-bottom: 1.5px dashed var(--red);
+      display: inline-block;
+      min-width: 14rem;
+      margin-top: 0.35rem;
+    }
+
+    .sonnet-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sonnet-choice {
+      text-align: left;
+      background: var(--paper);
+      border: 1px solid var(--lines);
+      border-radius: 3px;
+      padding: 0.9rem 1.1rem;
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-style: italic;
+      transition: all 0.25s ease;
+    }
+
+    .sonnet-choice:hover {
+      border-color: var(--red);
+      transform: translateY(-2px);
+    }
+
+    .sonnet-choice.is-correct {
+      background: var(--yellow-hl-strong);
+      color: #1c1815;
+      border-color: var(--red);
+      font-weight: 600;
+    }
+
+    .sonnet-choice.is-incorrect {
+      opacity: 0.5;
+      text-decoration: line-through;
+      text-decoration-color: var(--red);
+    }
+
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 720px) {
+      .reels-grid { grid-template-columns: 1fr; }
+    }
+
+    .reel-card {
+      background: var(--paper);
+      border: 1px solid var(--lines);
+      border-top: 3px solid var(--red);
+      border-radius: 3px;
+      padding: 1.25rem;
+    }
+
+    .reel-label {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 700;
+      margin: 0 0 0.45rem;
+    }
+
+    .reel-value {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--ink);
+      min-height: 3.6rem;
+    }
+
+    /* ==========================================================================
+       12. Praise Section — Literary Critics + Colorful Student Seminar Voices
+       ========================================================================== */
+    .praise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1.5rem, 3vw, 2.25rem);
+      margin-bottom: 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 840px) {
+      .praise-grid { grid-template-columns: 1fr; }
+    }
+
+    .praise-card {
+      border-radius: 4px;
+      padding: 2.25rem 1.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin: 0;
+      position: relative;
+      border: 1px solid var(--lines);
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease;
+    }
+
+    .praise-card:hover {
+      transform: translateY(-6px) rotate(-0.5deg);
+      box-shadow: var(--shadow-paper);
+    }
+
+    .praise-card--crimson {
+      background: linear-gradient(160deg, var(--paper-warm) 0%, rgba(142, 27, 42, 0.09) 100%);
+      border-top: 4px solid var(--red);
+    }
+
+    .praise-card--gold {
+      background: linear-gradient(160deg, var(--paper-warm) 0%, rgba(246, 217, 76, 0.18) 100%);
+      border-top: 4px solid #c99a26;
+    }
+
+    .praise-card--midnight {
+      background: var(--dark-surface);
+      color: var(--dark-ink);
+      border-color: #352b25;
+      border-top: 4px solid var(--dark-red);
+    }
+
+    .praise-mark {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      line-height: 0.75;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+      user-select: none;
+    }
+
+    .praise-card--midnight .praise-mark { color: var(--dark-red); }
+
+    .praise-card blockquote {
+      margin: 0 0 1.65rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.6rem, 2.6vw, 2rem);
+      line-height: 1.28;
+    }
+
+    .praise-card figcaption {
+      font-size: 0.84rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+      padding-top: 1rem;
+      border-top: 1px solid var(--lines);
+    }
+
+    .praise-card--midnight figcaption {
+      color: #b5a898;
+      border-top-color: #352b25;
+    }
+
+    .student-voices-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      padding-top: 2.5rem;
+      border-top: 1px dashed var(--lines);
+      position: relative;
+      z-index: 2;
+    }
+
+    .student-voices-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .student-voices-title em {
+      font-style: italic;
+      color: var(--red);
+    }
+
+    .concept-note-pill {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--paper-warm);
+      border: 1px solid var(--lines);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 1024px) {
+      .student-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 580px) {
+      .student-grid { grid-template-columns: 1fr; }
+    }
+
+    .student-card {
+      border-radius: 4px;
+      padding: 1.55rem 1.35rem;
+      border: 1px solid var(--lines);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.3s ease;
+    }
+
+    .student-card:hover {
+      transform: translateY(-6px) rotate(0.8deg);
+      box-shadow: var(--shadow-paper);
+    }
+
+    .student-card--rose {
+      background: linear-gradient(180deg, var(--paper-warm) 0%, rgba(142, 27, 42, 0.08) 100%);
+      border-left: 3px solid var(--red);
+    }
+
+    .student-card--slate {
+      background: linear-gradient(180deg, var(--paper-warm) 0%, rgba(30, 75, 99, 0.09) 100%);
+      border-left: 3px solid var(--blue-ink);
+    }
+
+    .student-card--sage {
+      background: linear-gradient(180deg, var(--paper-warm) 0%, rgba(44, 84, 66, 0.09) 100%);
+      border-left: 3px solid var(--sage-ink);
+    }
+
+    .student-card--ochre {
+      background: linear-gradient(180deg, var(--paper-warm) 0%, rgba(246, 217, 76, 0.16) 100%);
+      border-left: 3px solid var(--ochre-ink);
+    }
+
+    .student-course {
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin: 0 0 0.65rem;
+    }
+
+    .student-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.24rem;
+      line-height: 1.4;
+      margin: 0 0 1.15rem;
+      color: var(--ink);
+    }
+
+    .student-author {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       13. Recent News — Dense 2-Column Archival Chronicle + Timeline
+       ========================================================================== */
+    .news-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(2rem, 4.5vw, 4rem);
+      align-items: start;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 860px) {
+      .news-layout { grid-template-columns: 1fr; }
+    }
+
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 2rem;
+      border-left: 2px solid var(--red);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 2.15rem;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(-2rem - 7px);
+      top: 0.38rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--red-soft);
+      transition: transform 0.3s var(--ease-spring);
+    }
+
+    .timeline-item:hover::before { transform: scale(1.3); }
+
+    .timeline-date {
+      display: inline-block;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 2.4vw, 1.72rem);
+      font-weight: 500;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .timeline-title em { font-style: italic; }
+
+    /* Archival Ledger Card beside Timeline so right side is richly filled */
+    .archival-ledger-card {
+      background: var(--paper-warm);
+      border: 1px solid var(--lines);
+      border-top: 4px solid var(--red);
+      border-radius: 4px;
+      padding: 1.85rem;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 0.75rem;
+      border-bottom: 1px dashed var(--lines);
+      font-size: 0.94rem;
+    }
+
+    .ledger-row:last-of-type { border-bottom: none; }
+
+    .ledger-key {
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+    }
+
+    .ledger-val {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       14. Big Quote Band
+       ========================================================================== */
+    .quote-band {
+      background: var(--dark-surface);
+      color: var(--dark-ink);
+      padding-block: clamp(4.75rem, 9vw, 7.5rem);
+      text-align: center;
+      border-bottom: 1px solid #352b24;
+    }
+
+    .quote-band figure {
+      margin: 0 auto;
+      max-width: 56rem;
+    }
+
+    .quote-band blockquote {
+      margin: 0 0 1.35rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2.15rem, 4.9vw, 3.8rem);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+
+    .quote-band figcaption {
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dark-red);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       15. Contact ("Write to Ted")
+       ========================================================================== */
+    .contact-panel {
+      background: var(--paper-warm);
+      border: 1px solid var(--lines);
+      border-radius: 4px;
+      padding: clamp(2rem, 5vw, 3.5rem);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      box-shadow: var(--shadow-paper);
+    }
+
+    @media (max-width: 780px) {
+      .contact-panel { grid-template-columns: 1fr; }
+    }
+
+    .contact-email-wrap {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .contact-email {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--red);
+      border-bottom: 1.5px solid var(--red);
+      padding-bottom: 0.1rem;
+      word-break: break-word;
+    }
+
+    .copy-email-btn {
+      background: var(--paper);
+      border: 1px solid var(--lines);
+      border-radius: 3px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-email-btn:hover {
+      border-color: var(--red);
+      color: var(--ink);
+    }
+
+    .social-heading {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 1rem;
+    }
+
+    .social-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 0.65rem 1.25rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.9rem;
+      background: var(--paper);
+      border: 1px solid var(--lines);
+      border-radius: 3px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-link span[aria-hidden="true"] {
+      color: var(--red);
+      font-size: 0.85rem;
+    }
+
+    .social-link:hover {
+      border-color: var(--red);
+      color: var(--red);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       16. Developer Showcase & Full Multi-Page Website Proposal (Muhammad Zeeshan)
+       ========================================================================== */
+    .dev-pitch-section {
+      background: linear-gradient(165deg, #171311 0%, #231c18 55%, #261619 100%);
+      color: #ede4d5;
+      padding-block: clamp(4.5rem, 8vw, 6.5rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dev-pitch-card {
+      background: rgba(33, 27, 24, 0.94);
+      border: 1px solid rgba(220, 91, 111, 0.42);
+      border-radius: 6px;
+      padding: clamp(2rem, 5vw, 3.5rem);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.58);
+      position: relative;
+    }
+
+    .dev-pitch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(246, 217, 76, 0.16);
+      border: 1px solid rgba(246, 217, 76, 0.45);
+      color: #f6d94c;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.15rem;
+    }
+
+    .dev-pitch-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      line-height: 1.12;
+      margin: 0 0 0.85rem;
+      color: #f5f0e6;
+    }
+
+    .dev-pitch-title em {
+      font-style: italic;
+      color: #dc5b6f;
+    }
+
+    .dev-pitch-lead {
+      font-size: 1.08rem;
+      color: #c7bba9;
+      max-width: 50rem;
+      margin: 0 0 2.25rem;
+    }
+
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .deliverables-grid { grid-template-columns: 1fr; }
+    }
+
+    .deliverable-box {
+      background: rgba(21, 18, 16, 0.76);
+      border: 1px solid #3a3029;
+      border-top: 3px solid #dc5b6f;
+      border-radius: 4px;
+      padding: 1.45rem 1.35rem;
+    }
+
+    .deliverable-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: #f6d94c;
+      margin: 0 0 0.35rem;
+    }
+
+    .deliverable-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem;
+      color: #f5f0e6;
+    }
+
+    .deliverable-box p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #b8ac9b;
+      line-height: 1.55;
+    }
+
+    .dev-cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #3a3029;
+    }
+
+    .dev-credit {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #c7bba9;
+    }
+
+    .dev-credit strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: #f5f0e6;
+      margin-bottom: 0.15rem;
+    }
+
+    .dev-cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn-whatsapp {
+      background: #22a055;
+      color: #ffffff;
+      border-color: #22a055;
+      box-shadow: 0 10px 24px -6px rgba(34, 160, 85, 0.5);
+    }
+
+    .btn-whatsapp:hover { background: #27b561; }
+
+    .btn-instagram {
+      background: linear-gradient(135deg, #c13584 0%, #e1306c 55%, #f56040 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 10px 24px -6px rgba(225, 48, 108, 0.45);
+    }
+
+    .btn-instagram:hover { filter: brightness(1.08); }
+
+    /* ==========================================================================
+       17. Reduced Motion Accessibility
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .stagger-child { opacity: 1; transform: none; transition: none; }
+      .hl-yellow { background-size: 100% 88%; transition: none; }
+      .circled-word path, .flourish-path { animation: none; stroke-dashoffset: 0; transition: none; }
+      .ticker-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+      .ticker-group[aria-hidden="true"] { display: none; }
+      .book-spine, .wax-seal, .btn, .css-book-cover, .praise-card, .student-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SVG Fractal Paper Grain Texture Overlay (fills the entire screen with tactile brown paper fiber) -->
+  <svg class="paper-grain-overlay" aria-hidden="true">
+    <filter id="antiquePaperFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="4" stitchTiles="stitch" />
+      <feColorMatrix type="matrix" values="0.35 0 0 0 0.25  0 0.30 0 0 0.20  0 0 0.22 0 0.14  0 0 0 0.32 0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#antiquePaperFilter)" />
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- 1. Sticky Header with Scroll Ink Progress Nib -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="seal-logo" href="#top" aria-label="Ted Morrissey — return to top">
+        <span class="wax-seal" aria-hidden="true">TM</span>
+        <span class="seal-caption">Ted Morrissey</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary sections">
+        <a href="#pinboard">Thread Board</a>
+        <a href="#latest">Latest</a>
+        <a href="#books">The Books</a>
+        <a href="#parlor">Writer’s Parlor</a>
+        <a href="#praise">Praise</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button
+        type="button"
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Toggle candlelamp night study and daylight parchment theme"
+        aria-pressed="false"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18h6" />
+          <path d="M10 22h4" />
+          <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+        </svg>
+        <span data-mode-word="dark">Lamp</span>
+        <span class="theme-toggle-divider" aria-hidden="true">/</span>
+        <span data-mode-word="light" class="is-current">Parchment</span>
+      </button>
+    </div>
+
+    <div class="scroll-ink-track" aria-hidden="true">
+      <div class="scroll-ink-fill" id="scrollInkFill">
+        <svg class="scroll-ink-nib" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L19 14L15 21H9L5 14L12 2ZM12 10.5A1.5 1.5 0 1 0 12 13.5A1.5 1.5 0 1 0 12 10.5Z" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 2. Hero Section -->
+    <section class="hero reveal is-visible" id="top">
+      <div class="bg-coffee-ring" style="top: -65px; left: -55px;" aria-hidden="true"></div>
+      <span class="bg-folio-stamp" style="top: 1.5rem; right: 2.5rem;" aria-hidden="true">Folio I — Winter Study</span>
+
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">Midwest Winter Literary Study</p>
+          <h1 class="hero-title">
+            Ted
+            <span class="surname">Morrissey</span>
+          </h1>
+          <p class="hero-roles">
+            Novelist, <span>poet</span>, scholar, <span class="ink-blue">educator</span>, <span>theorist</span>.
+          </p>
+
+          <blockquote class="hero-epigraph">
+            <span class="brass-clip" aria-hidden="true"></span>
+            <p>“<span class="hl-yellow is-lit">The world does not beckon, nor does it greatly reward.</span>”</p>
+            <cite>— William H. Gass</cite>
+          </blockquote>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#latest">Read the new book</a>
+            <a class="btn btn-secondary" href="#pinboard">Explore dhaaga wall</a>
+            <a class="btn btn-game" href="#parlor">Writer’s games</a>
+          </div>
+
+          <!-- Mini Sticky Notes connected by Crimson Dhaaga right in the Hero -->
+          <div class="hero-mini-pinboard" id="heroMiniBoard" aria-label="Pinned study notes connected by crimson thread">
+            <svg class="hero-mini-svg" id="heroMiniSvg" aria-hidden="true"></svg>
+
+            <div class="mini-sticky" data-mini-pin="0">
+              <div class="mini-pin-dot" aria-hidden="true"></div>
+              <strong>100 Sonnets</strong>
+              Epistolary biography addressed directly to Mary W. Shelley.
+            </div>
+
+            <div class="mini-sticky" data-mini-pin="1">
+              <div class="mini-pin-dot" aria-hidden="true"></div>
+              <strong>14 Volumes</strong>
+              Novels, poetry, short stories, and Old English scholarship.
+            </div>
+
+            <div class="mini-sticky" data-mini-pin="2">
+              <div class="mini-pin-dot" aria-hidden="true"></div>
+              <strong>Spanish Edition</strong>
+              <em>“Niña de nobles anhelos”</em> released August 2026.
+            </div>
+          </div>
+        </div>
+
+        <!-- Desk Stage: Unlined Brownish Paper + Small Corner Ruled Patch + Signature + Pen + Marker -->
+        <div class="desk-stage" aria-label="Light brownish manuscript paper with yellow highlighted verse, red marginalia, signature, fountain pen, and highlighter">
+          <div class="paper-sheet paper-back" aria-hidden="true"></div>
+
+          <div class="paper-sheet paper-front">
+            <span class="brass-clip" style="right: 36px;" aria-hidden="true"></span>
+            <div class="paper-header-mark" aria-hidden="true">
+              <span>From the desk — Folio I</span>
+              <span class="paper-red-stamp">Proof Copy</span>
+            </div>
+
+            <p class="paper-excerpt">
+              “<span class="hl-yellow is-lit">trauma was your co-author and every pen-stroke bled shades of pain</span>”
+            </p>
+
+            <div class="paper-margin-callouts" aria-hidden="true">
+              <span class="margin-note">✎ 100 sonnets to Mary Shelley</span>
+              <span class="margin-note ink-blue">§ Gothic &amp; Romantic craft</span>
+            </div>
+
+            <div class="signature-block">
+              <p class="signature-name">Ted Morrissey</p>
+              <svg class="flourish-svg" viewBox="0 0 235 36" aria-hidden="true">
+                <path
+                  class="flourish-path"
+                  d="M 6 22 C 56 12, 134 11, 198 15 C 162 21, 96 24, 52 29 C 82 28, 128 26, 152 27"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Inline SVG Yellow Highlighter Marker -->
+          <svg class="highlighter-pen-svg" viewBox="0 0 240 76" aria-hidden="true">
+            <defs>
+              <linearGradient id="hlBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f9e370" />
+                <stop offset="50%" stop-color="#e8c338" />
+                <stop offset="100%" stop-color="#b89219" />
+              </linearGradient>
+              <linearGradient id="hlCap" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#2c3742" />
+                <stop offset="100%" stop-color="#11171d" />
+              </linearGradient>
+            </defs>
+            <g transform="rotate(14 120 38)">
+              <polygon points="16,32 36,27 36,49 16,44" fill="#f7d94c" stroke="#9e7c12" stroke-width="0.8" />
+              <rect x="36" y="26" width="16" height="24" rx="2" fill="url(#hlCap)" />
+              <rect x="52" y="24" width="142" height="28" rx="4" fill="url(#hlBody)" />
+              <line x1="62" y1="29" x2="184" y2="29" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" />
+              <rect x="194" y="25" width="18" height="26" rx="3" fill="url(#hlCap)" />
+            </g>
+          </svg>
+
+          <!-- Inline SVG Fountain Pen -->
+          <svg class="fountain-pen-svg" viewBox="0 0 320 96" aria-hidden="true">
+            <defs>
+              <linearGradient id="penBarrel" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#581a26" />
+                <stop offset="32%" stop-color="#8e1b2a" />
+                <stop offset="68%" stop-color="#351017" />
+                <stop offset="100%" stop-color="#1b090d" />
+              </linearGradient>
+              <linearGradient id="penGrip" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#3b444e" />
+                <stop offset="40%" stop-color="#1d242b" />
+                <stop offset="100%" stop-color="#0f1419" />
+              </linearGradient>
+              <linearGradient id="goldTrim" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f2dfb6" />
+                <stop offset="45%" stop-color="#c9a461" />
+                <stop offset="100%" stop-color="#7f612b" />
+              </linearGradient>
+            </defs>
+
+            <g transform="rotate(-17 160 48)">
+              <path d="M 18 48 L 56 37 L 64 42 L 64 54 L 56 59 Z" fill="url(#goldTrim)" stroke="#6b5020" stroke-width="0.8" />
+              <line x1="20" y1="48" x2="46" y2="48" stroke="#2c2110" stroke-width="1" />
+              <circle cx="47" cy="48" r="2.1" fill="#2c2110" />
+              <circle cx="18" cy="48" r="1.8" fill="#8e1b2a" />
+              <path d="M 64 41 C 82 39, 98 37, 114 36 L 114 60 C 98 59, 82 57, 64 55 Z" fill="url(#penGrip)" />
+              <rect x="114" y="35.5" width="5" height="25" rx="1" fill="url(#goldTrim)" />
+              <rect x="122" y="35.5" width="2.5" height="25" rx="0.5" fill="url(#goldTrim)" />
+              <path d="M 124.5 35.5 L 282 37.5 C 296 38, 304 42.5, 304 48 C 304 53.5, 296 58, 282 58.5 L 124.5 60.5 Z" fill="url(#penBarrel)" />
+              <line x1="132" y1="40.5" x2="284" y2="41.5" stroke="rgba(255,255,255,0.26)" stroke-width="1.6" stroke-linecap="round" />
+              <rect x="285" y="38.2" width="3" height="19.6" rx="1" fill="url(#goldTrim)" />
+              <path d="M 290 36.5 L 204 34.5 C 199 34.5, 197 36.5, 199 38.2 C 201 39.5, 205 39, 208 37.5 L 290 38.5 Z" fill="url(#goldTrim)" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Giant Dual Opposite Scrolling Tickers (Top -> Left, Bottom -> Right) -->
+    <section class="dual-ticker-wrap" aria-label="Awards and honors marquee">
+      <div class="ticker-band ticker-band--top">
+        <div class="ticker-track ticker-track--left">
+          <div class="ticker-group">
+            <span class="ticker-big-item">American Writing Award</span>
+            <span class="ticker-gem" aria-hidden="true">◆</span>
+            <span class="ticker-big-item"><span class="hl-yellow is-lit">Global Book Awards Bronze</span></span>
+            <span class="ticker-gem" aria-hidden="true">◆</span>
+            <span class="ticker-big-item">Maincrest Media Award <span class="ink-red">(twice)</span></span>
+            <span class="ticker-gem" aria-hidden="true">◆</span>
+            <span class="ticker-big-item">Manhattan Book Award</span>
+            <span class="ticker-gem" aria-hidden="true">◆</span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span class="ticker-big-item">American Writing Award</span>
+            <span class="ticker-gem">◆</span>
+            <span class="ticker-big-item"><span class="hl-yellow is-lit">Global Book Awards Bronze</span></span>
+            <span class="ticker-gem">◆</span>
+            <span class="ticker-big-item">Maincrest Media Award <span class="ink-red">(twice)</span></span>
+            <span class="ticker-gem">◆</span>
+            <span class="ticker-big-item">Manhattan Book Award</span>
+            <span class="ticker-gem">◆</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker-band ticker-band--bottom">
+        <div class="ticker-track ticker-track--right">
+          <div class="ticker-group">
+            <span class="ticker-big-item">International Book Award</span>
+            <span class="ticker-gem" aria-hidden="true">✦</span>
+            <span class="ticker-big-item ticker-outline">Pushcart Prize nominee (twice)</span>
+            <span class="ticker-gem" aria-hidden="true">✦</span>
+            <span class="ticker-big-item ticker-crimson">Kirkus starred review</span>
+            <span class="ticker-gem" aria-hidden="true">✦</span>
+            <span class="ticker-big-item">BlueInk starred review</span>
+            <span class="ticker-gem" aria-hidden="true">✦</span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span class="ticker-big-item">International Book Award</span>
+            <span class="ticker-gem">✦</span>
+            <span class="ticker-big-item ticker-outline">Pushcart Prize nominee (twice)</span>
+            <span class="ticker-gem">✦</span>
+            <span class="ticker-big-item ticker-crimson">Kirkus starred review</span>
+            <span class="ticker-gem">✦</span>
+            <span class="ticker-big-item">BlueInk starred review</span>
+            <span class="ticker-gem">✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE STICKY NOTES CONNECTED WITH STRINGS ("DHAAGA") -->
+    <section class="section pinboard-section reveal" id="pinboard">
+      <div class="bg-coffee-ring" style="bottom: -70px; right: -40px;" aria-hidden="true"></div>
+
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">The Author’s Pinboard</p>
+          <h2 class="section-title">
+            Notes bound by crimson
+            <span class="circled-word">
+              dhaaga
+              <svg viewBox="0 0 140 54" aria-hidden="true">
+                <path d="M 10 30 C 12 10, 128 8, 132 27 C 135 45, 16 48, 9 29 C 7 21, 32 13, 68 12" />
+              </svg>
+            </span>
+          </h2>
+          <p class="section-subtitle">
+            Every novel, sonnet sequence, and lecture is tied together like threads on a writer’s wall. <strong>Drag any sticky note</strong> across the brownish parchment—the crimson &amp; cotton strings move live with your hand.
+          </p>
+        </header>
+
+        <div class="pinboard-toolbar">
+          <span class="pinboard-hint">
+            <span class="ink-red">●</span> Drag any sticky note to pull the connected <em>dhaaga</em> threads
+          </span>
+          <button type="button" class="btn btn-secondary" id="resetBoardBtn">Reset pinboard layout</button>
+        </div>
+
+        <div class="pinboard-arena" id="pinboardArena" aria-label="Interactive sticky note wall connected by strings">
+          <!-- SVG Canvas where the sagging crimson & twine strings are rendered live -->
+          <svg class="dhaaga-svg-layer" id="dhaagaSvg" aria-hidden="true"></svg>
+
+          <!-- Sticky Note 1 -->
+          <article class="sticky-note sticky-yellow" data-note-id="0" style="left: 4%; top: 5%; transform: rotate(-2.5deg);">
+            <div class="tape-strip" aria-hidden="true"></div>
+            <div class="pushpin" aria-hidden="true"></div>
+            <span class="sticky-tag">Core Epigraph</span>
+            <h3 class="sticky-title">William H. Gass</h3>
+            <p class="sticky-body">
+              “<span class="hl-yellow is-lit">The world does not beckon, nor does it greatly reward.</span>” — The quiet creed behind the writing desk.
+            </p>
+          </article>
+
+          <!-- Sticky Note 2 -->
+          <article class="sticky-note sticky-kraft" data-note-id="1" style="left: 38%; top: 4%; transform: rotate(1.8deg);">
+            <div class="pushpin pushpin--brass" aria-hidden="true"></div>
+            <span class="sticky-tag">Featured Volume</span>
+            <h3 class="sticky-title">Aspiring Child</h3>
+            <p class="sticky-body">
+              100 sonnets written as intimate letters to Mary W. Shelley — tracing trauma, genius, and poetic craft.
+            </p>
+          </article>
+
+          <!-- Sticky Note 3 -->
+          <article class="sticky-note sticky-rose" data-note-id="2" style="left: 72%; top: 6%; transform: rotate(-2deg);">
+            <div class="tape-strip" aria-hidden="true"></div>
+            <div class="pushpin" aria-hidden="true"></div>
+            <span class="sticky-tag">Global Edition</span>
+            <h3 class="sticky-title">Niña de nobles anhelos</h3>
+            <p class="sticky-body">
+              Spanish translation released Aug 25, 2026, carrying the Mary Shelley sonnet cycle to Hispanic readers.
+            </p>
+          </article>
+
+          <!-- Sticky Note 4 -->
+          <article class="sticky-note sticky-sage" data-note-id="3" style="left: 6%; top: 52%; transform: rotate(2.2deg);">
+            <div class="pushpin pushpin--brass" aria-hidden="true"></div>
+            <span class="sticky-tag">Epistolary Lineage</span>
+            <h3 class="sticky-title">Mrs Saville &amp; Gothic Form</h3>
+            <p class="sticky-body">
+              From Walton’s sister in <em>Frankenstein</em> to modern Gothic fiction — letters framing haunted interior lives.
+            </p>
+          </article>
+
+          <!-- Sticky Note 5 -->
+          <article class="sticky-note sticky-yellow" data-note-id="4" style="left: 39%; top: 50%; transform: rotate(-1.6deg);">
+            <div class="tape-strip" aria-hidden="true"></div>
+            <div class="pushpin" aria-hidden="true"></div>
+            <span class="sticky-tag">NUML Islamabad</span>
+            <h3 class="sticky-title">Influences &amp; Confluences</h3>
+            <p class="sticky-body">
+              Book launch (Apr 21, 2026) &amp; lecture on Jean Rhys, <em>Wide Sargasso Sea</em>, and Postcolonial Criticism.
+            </p>
+          </article>
+
+          <!-- Sticky Note 6 -->
+          <article class="sticky-note sticky-blue" data-note-id="5" style="left: 71%; top: 53%; transform: rotate(2.6deg);">
+            <div class="pushpin pushpin--brass" aria-hidden="true"></div>
+            <span class="sticky-tag">Scholarship</span>
+            <h3 class="sticky-title">The Beowulf Poet</h3>
+            <p class="sticky-body">
+              <em>The Beowulf Poet and His Real Monsters</em> alongside <em>On the Whale Road</em> — Old English depth &amp; myth.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. The Newest Book -->
+    <section class="section reveal" id="latest">
+      <span class="bg-folio-stamp" style="top: 1.5rem; left: 2.5rem;" aria-hidden="true">Folio II — Epistolary Sonnets</span>
+
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">Featured Volume</p>
+          <h2 class="section-title">
+            The
+            <span class="circled-word">
+              newest
+              <svg viewBox="0 0 140 54" aria-hidden="true">
+                <path d="M 10 30 C 12 10, 128 8, 132 27 C 135 45, 16 48, 9 29 C 7 21, 32 13, 68 12" />
+              </svg>
+            </span>
+            book
+          </h2>
+        </header>
+
+        <div class="latest-grid">
+          <div class="book-mockup-wrap">
+            <div class="css-book-cover" id="tiltBookCover" role="img" aria-label="Book cover design for Aspiring Child: A Biography of Mary W. Shelley in Sonnets by Ted Morrissey">
+              <div class="cover-top">
+                <p class="cover-title">
+                  Aspiring
+                  <span>Child</span>
+                </p>
+                <div class="cover-rule" aria-hidden="true"></div>
+                <p class="cover-subtitle">A Biography of Mary W. Shelley in Sonnets</p>
+              </div>
+
+              <svg class="cover-emblem" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                <circle cx="40" cy="40" r="30" stroke-dasharray="2 3" />
+                <path d="M26 56 C33 43, 44 29, 58 20 C53 33, 45 44, 32 51 Z" />
+                <path d="M23 60 L34 49" />
+                <path d="M35 37 L42 36 M40 31 L47 30 M30 43 L37 42" />
+              </svg>
+
+              <p class="cover-author">Ted Morrissey</p>
+            </div>
+          </div>
+
+          <div class="latest-details">
+            <h3>Aspiring Child: <em>A Biography of Mary W. Shelley in Sonnets</em></h3>
+            <p class="latest-form-note">
+              <span class="hl-yellow">100 sonnets written as letters to Mary Shelley.</span>
+            </p>
+
+            <blockquote class="sonnet-pullquote">
+              <span class="brass-clip" aria-hidden="true"></span>
+              <p>“<span class="hl-yellow">trauma was your co-author and every pen-stroke bled shades of pain</span>”</p>
+              <div class="sonnet-annotation">
+                <span class="margin-note">— Epistolary sonnet sequence</span>
+                <span class="script-note" aria-hidden="true">Mary Shelley</span>
+              </div>
+            </blockquote>
+
+            <p class="spanish-edition">
+              Also available in the Spanish edition, <em>“Niña de nobles anhelos”</em>.
+            </p>
+
+            <p class="badges-label">Honors &amp; Reviews</p>
+            <ul class="award-badges">
+              <li class="award-badge stagger-child">American Writing Award in General Nonfiction</li>
+              <li class="award-badge stagger-child">Finalist in Narrative Poetry</li>
+              <li class="award-badge stagger-child">Global Book Awards Bronze</li>
+              <li class="award-badge stagger-child">BlueInk starred review</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. The Shelf (14 Books) -->
+    <section class="section reveal" id="books">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">Collected Works</p>
+          <h2 class="section-title">The <em>shelf</em></h2>
+          <p class="section-subtitle">Click any spine standing on the shelf to lift the volume and read its archival card below.</p>
+        </header>
+
+        <div class="bookcase">
+          <div class="shelf-scroll">
+            <div class="spines-row" id="spinesRow" role="group" aria-label="14 books by Ted Morrissey"></div>
+          </div>
+          <div class="shelf-ledge" aria-hidden="true"></div>
+        </div>
+
+        <div class="shelf-note" id="shelfNote" aria-live="polite">
+          <div>
+            <p class="shelf-note-meta" id="noteMeta">Volume 01 of 14</p>
+            <h3 class="shelf-note-title" id="noteTitle">Aspiring Child</h3>
+            <p class="shelf-note-body" id="noteBody">
+              Aspiring Child: A Biography of Mary W. Shelley in Sonnets — 100 sonnets written as letters to Mary Shelley. Spanish edition: “Niña de nobles anhelos.”
+            </p>
+          </div>
+          <a class="shelf-note-link" id="noteLink" href="#latest">View featured edition</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Writer's Parlor — Interactive Literary Mini-Games -->
+    <section class="section reveal" id="parlor">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">Interactive Study</p>
+          <h2 class="section-title">The <em>writer’s</em> parlor</h2>
+          <p class="section-subtitle">Step up to the mahogany desk: proofread with a red editor’s pen, complete Gothic sonnet cadences, or spin story seeds.</p>
+        </header>
+
+        <div class="game-tabs" role="tablist" aria-label="Writer’s mini-games">
+          <button type="button" class="game-tab is-active" role="tab" aria-selected="true" data-game="editor">
+            ✎ Red-Ink Editor’s Desk
+          </button>
+          <button type="button" class="game-tab" role="tab" aria-selected="false" data-game="sonnet">
+            ✒ Sonnet Cadence Weaver
+          </button>
+          <button type="button" class="game-tab" role="tab" aria-selected="false" data-game="spinner">
+            ❖ Gothic Story Seed Spinner
+          </button>
+        </div>
+
+        <div class="game-board">
+          <span class="brass-clip" style="right: 32px;" aria-hidden="true"></span>
+
+          <!-- Game 1 -->
+          <div class="game-panel is-active" id="panel-editor" role="tabpanel">
+            <div class="game-topbar">
+              <span class="game-badge-pill">Proofreader’s Challenge</span>
+              <div class="game-score-readout">
+                Proofs Cleared: <span id="editorScore">0</span> / <span id="editorTotal">4</span>
+              </div>
+            </div>
+
+            <p style="margin: 0 0 1rem; color: var(--muted);">
+              Click the <strong class="ink-red">cliché or flat phrase</strong> in the manuscript line below to strike it with red ink and highlight the literary revision in yellow:
+            </p>
+
+            <div class="manuscript-sheet">
+              <p class="editor-sentence" id="editorSentence"></p>
+            </div>
+
+            <p class="editor-feedback" id="editorFeedback" aria-live="polite"></p>
+
+            <button type="button" class="btn btn-secondary" id="nextProofBtn">Next manuscript page →</button>
+          </div>
+
+          <!-- Game 2 -->
+          <div class="game-panel" id="panel-sonnet" role="tabpanel">
+            <div class="game-topbar">
+              <span class="game-badge-pill">Epistolary Verse Craft</span>
+              <div class="game-score-readout">
+                Stanzas Completed: <span id="sonnetScore">0</span> / <span id="sonnetTotal">3</span>
+              </div>
+            </div>
+
+            <div class="sonnet-stanza-box">
+              <p id="sonnetPromptLines"></p>
+              <span class="sonnet-blank-line" id="sonnetChosenLine">Select the closing iambic line below…</span>
+            </div>
+
+            <div class="sonnet-options" id="sonnetOptions"></div>
+
+            <p class="editor-feedback" id="sonnetFeedback" aria-live="polite"></p>
+
+            <button type="button" class="btn btn-secondary" id="nextSonnetBtn">Next stanza →</button>
+          </div>
+
+          <!-- Game 3 -->
+          <div class="game-panel" id="panel-spinner" role="tabpanel">
+            <div class="game-topbar">
+              <span class="game-badge-pill">Novelist’s Prompt Engine</span>
+              <span class="margin-note">Spin three brass reels for a winter study prompt</span>
+            </div>
+
+            <div class="reels-grid">
+              <div class="reel-card">
+                <p class="reel-label">I. Atmospheric Setting</p>
+                <p class="reel-value" id="reelSetting">A snowbound Illinois farmhouse after midnight</p>
+              </div>
+              <div class="reel-card">
+                <p class="reel-label">II. Found Artifact</p>
+                <p class="reel-value" id="reelArtifact">An unsent 1818 letter folded inside a quarto</p>
+              </div>
+              <div class="reel-card">
+                <p class="reel-label">III. Narrative Tension</p>
+                <p class="reel-value" id="reelTension">Two versions of the same memory refuse to match</p>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+              <button type="button" class="btn btn-primary" id="spinReelsBtn">Spin the reels</button>
+              <button type="button" class="btn btn-secondary" id="copyPromptBtn">Copy story seed</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Praise ("What readers say" + Student Seminar Voices) -->
+    <section class="section reveal" id="praise">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">Critical Reception</p>
+          <h2 class="section-title">What <em>readers</em> say</h2>
+        </header>
+
+        <div class="praise-grid">
+          <figure class="praise-card praise-card--crimson stagger-child">
+            <div>
+              <div class="praise-mark" aria-hidden="true">“</div>
+              <blockquote>“<span class="hl-yellow">The modern-day Hawthorne.</span>”</blockquote>
+            </div>
+            <figcaption>Chelsy Scherba, Reader Views</figcaption>
+          </figure>
+
+          <figure class="praise-card praise-card--gold stagger-child">
+            <div>
+              <div class="praise-mark" aria-hidden="true">“</div>
+              <blockquote>“<span class="hl-yellow">Provocative, powerful and intense.</span>”</blockquote>
+            </div>
+            <figcaption>The Prairies Book Review</figcaption>
+          </figure>
+
+          <figure class="praise-card praise-card--midnight stagger-child">
+            <div>
+              <div class="praise-mark" aria-hidden="true">“</div>
+              <blockquote>“A <span class="ink-red">singular talent</span>.”</blockquote>
+            </div>
+            <figcaption>BlueInk Review</figcaption>
+          </figure>
+        </div>
+
+        <div class="student-voices-header">
+          <h3 class="student-voices-title">From the <em>seminar</em> room</h3>
+          <span class="concept-note-pill">Illustrative Student Voices — Concept Demo</span>
+        </div>
+
+        <div class="student-grid">
+          <article class="student-card student-card--rose stagger-child">
+            <div>
+              <p class="student-course ink-red">Creative Writing &amp; Fiction</p>
+              <p class="student-quote">“<span class="hl-yellow">He reads our drafts with a red pen that never imposes his voice—only sharpens our own.</span>”</p>
+            </div>
+            <p class="student-author">— Hannah M., MFA Fiction Fellow</p>
+          </article>
+
+          <article class="student-card student-card--slate stagger-child">
+            <div>
+              <p class="student-course ink-blue">Romanticism &amp; Mary Shelley</p>
+              <p class="student-quote">“Reading <em>Aspiring Child</em> alongside Mary Shelley’s letters changed how I hear the sonnet form.”</p>
+            </div>
+            <p class="student-author">— Bilal K., Graduate Literature Seminar</p>
+          </article>
+
+          <article class="student-card student-card--sage stagger-child">
+            <div>
+              <p class="student-course ink-sage">Narrative Theory &amp; Craft</p>
+              <p class="student-quote">“<span class="hl-yellow">Every class felt like sitting inside a working writer’s winter study.</span>”</p>
+            </div>
+            <p class="student-author">— Claire T., Senior English Honors</p>
+          </article>
+
+          <article class="student-card student-card--ochre stagger-child">
+            <div>
+              <p class="student-course ink-ochre">Poetic Form &amp; Revision</p>
+              <p class="student-quote">“His marginal notes taught me that revision isn’t correction—it’s excavation.”</p>
+            </div>
+            <p class="student-author">— Daniel R., Creative Writing Workshop</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Recent News + Archival Ledger Summary -->
+    <section class="section reveal" id="news">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">Chronicle</p>
+          <h2 class="section-title">Recent <em>news</em></h2>
+        </header>
+
+        <div class="news-layout">
+          <ol class="timeline">
+            <li class="timeline-item stagger-child">
+              <time class="timeline-date" datetime="2026-11-26">Nov 26, 2026</time>
+              <h3 class="timeline-title">Award for <em>Aspiring Child</em></h3>
+            </li>
+
+            <li class="timeline-item stagger-child">
+              <time class="timeline-date" datetime="2026-10-22">Oct 22, 2026</time>
+              <h3 class="timeline-title">Talk at Williamsville Public Library</h3>
+            </li>
+
+            <li class="timeline-item stagger-child">
+              <time class="timeline-date" datetime="2026-08-25">Aug 25, 2026</time>
+              <h3 class="timeline-title">Spanish edition released — <span class="hl-yellow"><em>“Niña de nobles anhelos”</em></span></h3>
+            </li>
+
+            <li class="timeline-item stagger-child">
+              <time class="timeline-date" datetime="2026-04-21">Apr 21, 2026</time>
+              <h3 class="timeline-title">Book launch at NUML Islamabad</h3>
+            </li>
+
+            <li class="timeline-item stagger-child">
+              <time class="timeline-date" datetime="2026-01">Jan 2026</time>
+              <h3 class="timeline-title">Reviews from Kirkus, BlueInk, BookLife</h3>
+            </li>
+          </ol>
+
+          <aside class="archival-ledger-card" aria-label="2026 Literary Chronicle Ledger">
+            <span class="brass-clip" aria-hidden="true"></span>
+            <p class="section-kicker" style="margin-bottom: 0.4rem;">2026 Folio Summary</p>
+            <h3 style="font-family: var(--font-serif); font-size: 1.75rem; font-weight: 500; margin: 0 0 1rem;">
+              At a <em>Glance</em>
+            </h3>
+            <div class="ledger-row">
+              <span class="ledger-key">Featured Work</span>
+              <span class="ledger-val"><em>Aspiring Child</em></span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-key">Form</span>
+              <span class="ledger-val">100 Epistolary Sonnets</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-key">Translation</span>
+              <span class="ledger-val"><em>Niña de nobles anhelos</em></span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-key">Collected Books</span>
+              <span class="ledger-val">14 Volumes</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-key">Starred Notices</span>
+              <span class="ledger-val">Kirkus &amp; BlueInk</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Big Quote Band -->
+    <section class="quote-band reveal" aria-label="Featured epigraph">
+      <div class="container">
+        <figure>
+          <blockquote>“The world does not beckon, nor does it greatly reward.”</blockquote>
+          <figcaption>— William H. Gass</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 11. Contact ("Write to Ted") -->
+    <section class="section reveal" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <span class="brass-clip" style="right: 36px;" aria-hidden="true"></span>
+          <div>
+            <p class="section-kicker">Correspondence</p>
+            <h2 class="section-title">Write to <em>Ted</em></h2>
+            <div class="contact-email-wrap">
+              <a class="contact-email" href="mailto:jtedmorrissey@gmail.com">jtedmorrissey@gmail.com</a>
+              <button type="button" class="copy-email-btn" id="copyEmailBtn" aria-label="Copy jtedmorrissey@gmail.com to clipboard">
+                Copy address
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="social-heading">Elsewhere</p>
+            <ul class="social-list">
+              <li><a class="social-link" href="#contact" aria-label="Bluesky — Ted Morrissey">Bluesky <span aria-hidden="true">↗</span></a></li>
+              <li><a class="social-link" href="#contact" aria-label="X — Ted Morrissey">X <span aria-hidden="true">↗</span></a></li>
+              <li><a class="social-link" href="#contact" aria-label="Instagram — Ted Morrissey">Instagram <span aria-hidden="true">↗</span></a></li>
+              <li><a class="social-link" href="#contact" aria-label="TikTok — Ted Morrissey">TikTok <span aria-hidden="true">↗</span></a></li>
+              <li><a class="social-link" href="#contact" aria-label="YouTube — Ted Morrissey">YouTube <span aria-hidden="true">↗</span></a></li>
+              <li><a class="social-link" href="#contact" aria-label="Facebook — Ted Morrissey">Facebook <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Developer Showcase & Full Multi-Page Website Proposal by Muhammad Zeeshan -->
+  <footer class="dev-pitch-section" id="developer-proposal">
+    <div class="container">
+      <div class="dev-pitch-card">
+        <span class="dev-pitch-badge">Bespoke Literary Web Redesign Concept</span>
+        <h2 class="dev-pitch-title">
+          Ready to expand this study into a <em>full multi-page</em> literary home?
+        </h2>
+        <p class="dev-pitch-lead">
+          This interactive single-page preview was crafted exclusively for Ted Morrissey. Commission the complete multi-page website and receive a fast, permanent digital archive tailored to your books, scholarship, and readers:
+        </p>
+
+        <div class="deliverables-grid">
+          <div class="deliverable-box">
+            <p class="deliverable-num">01 — Architecture</p>
+            <h3>Full Multi-Page Website</h3>
+            <p>
+              Dedicated pages for <strong>Home</strong>, <strong>Books &amp; 14+ Individual Volume Pages</strong> (with retailer links, excerpts &amp; study guides), <strong>Biography &amp; Academic CV</strong>, <strong>Scholarship &amp; Theory</strong>, <strong>Events &amp; Press</strong>, and <strong>Direct Contact</strong>.
+            </p>
+          </div>
+
+          <div class="deliverable-box">
+            <p class="deliverable-num">02 — Reader Experience</p>
+            <h3>Interactive Literary Craft</h3>
+            <p>
+              Custom parchment &amp; night-study themes, interactive book shelf, audio sonnet readings, downloadable classroom/seminar syllabi, and bespoke literary games for readers and students.
+            </p>
+          </div>
+
+          <div class="deliverable-box">
+            <p class="deliverable-num">03 — Ownership &amp; Speed</p>
+            <h3>Easy Updates &amp; Literary SEO</h3>
+            <p>
+              Simple content management so you can add new awards, reviews, and talks anytime—delivered with mobile-first responsiveness, accessibility compliance, and search-engine optimization.
+            </p>
+          </div>
+        </div>
+
+        <div class="dev-cta-bar">
+          <p class="dev-credit">
+            <strong>Muhammad Zeeshan</strong>
+            Web Designer &amp; Front-End Developer — NUML
+          </p>
+
+          <div class="dev-cta-buttons">
+            <a
+              class="btn btn-whatsapp"
+              href="https://wa.me/923079811827?text=Hello%20Muhammad%20Zeeshan%2C%20I%20saw%20the%20website%20redesign%20concept%20and%20would%20like%20to%20discuss%20building%20the%20full%20multi-page%20site."
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Message Muhammad Zeeshan on WhatsApp at +92 307 9811827"
+            >
+              WhatsApp: +92 307 9811827
+            </a>
+
+            <a
+              class="btn btn-instagram"
+              href="https://www.instagram.com/zeeshanmalik_rumi/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Connect with Muhammad Zeeshan on Instagram @zeeshanmalik_rumi"
+            >
+              Instagram: @zeeshanmalik_rumi
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       1. Lamp / Parchment Theme Toggle (Defaults to Warm Brownish Parchment)
+       ========================================================================== */
+    (function initThemeToggle() {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const lampWord = toggleBtn.querySelector('[data-mode-word="dark"]');
+      const dayWord = toggleBtn.querySelector('[data-mode-word="light"]');
+
+      function isDarkActive() {
+        return root.getAttribute("data-theme") === "dark";
+      }
+
+      function syncButtonState() {
+        const dark = isDarkActive();
+        toggleBtn.setAttribute("aria-pressed", String(dark));
+        lampWord.classList.toggle("is-current", dark);
+        dayWord.classList.toggle("is-current", !dark);
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        const nextTheme = isDarkActive() ? "light" : "dark";
+        root.setAttribute("data-theme", nextTheme);
+        syncButtonState();
+      });
+
+      syncButtonState();
+    })();
+
+    /* ==========================================================================
+       2. Scroll-Driven Ink Progress Bar & Smooth Reveal Choreography
+       ========================================================================== */
+    (function initScrollEffects() {
+      const fill = document.getElementById("scrollInkFill");
+
+      function updateInkBar() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        fill.style.width = `${pct}%`;
+      }
+
+      window.addEventListener("scroll", updateInkBar, { passive: true });
+      updateInkBar();
+
+      const sections = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        sections.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      sections.forEach((section) => observer.observe(section));
+    })();
+
+    /* ==========================================================================
+       3. Interactive Sticky Notes Connected by Crimson & Twine "Dhaaga" Strings
+       ========================================================================== */
+    (function initDhaagaPinboard() {
+      // A. Hero Mini Pinboard Dhaaga Connections
+      const miniBoard = document.getElementById("heroMiniBoard");
+      const miniSvg = document.getElementById("heroMiniSvg");
+
+      function drawMiniDhaaga() {
+        if (!miniBoard || !miniSvg) return;
+        const boardRect = miniBoard.getBoundingClientRect();
+        const pins = miniBoard.querySelectorAll(".mini-pin-dot");
+        if (pins.length < 3) return;
+
+        const pts = Array.from(pins).map((pin) => {
+          const r = pin.getBoundingClientRect();
+          return {
+            x: r.left - boardRect.left + r.width / 2,
+            y: r.top - boardRect.top + r.height / 2
+          };
+        });
+
+        const pairs = [
+          [pts[0], pts[1], 14],
+          [pts[1], pts[2], 14]
+        ];
+
+        miniSvg.innerHTML = pairs
+          .map(([a, b, sag]) => {
+            const cx = (a.x + b.x) / 2;
+            const cy = Math.max(a.y, b.y) + sag;
+            return `
+              <path d="M ${a.x} ${a.y + 2} Q ${cx} ${cy + 3} ${b.x} ${b.y + 2}" class="dhaaga-shadow" />
+              <path d="M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}" class="dhaaga-crimson" />
+              <path d="M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}" class="dhaaga-twine" />
+            `;
+          })
+          .join("");
+      }
+
+      // B. Main Draggable Sticky-Note Dhaaga Board
+      const arena = document.getElementById("pinboardArena");
+      const svg = document.getElementById("dhaagaSvg");
+      const resetBtn = document.getElementById("resetBoardBtn");
+      const notes = Array.from(arena.querySelectorAll(".sticky-note"));
+
+      // Store initial percentage positions so "Reset" snaps them cleanly back
+      const initialPositions = [
+        { left: "4%", top: "5%", rot: "-2.5deg" },
+        { left: "38%", top: "4%", rot: "1.8deg" },
+        { left: "72%", top: "6%", rot: "-2deg" },
+        { left: "6%", top: "52%", rot: "2.2deg" },
+        { left: "39%", top: "50%", rot: "-1.6deg" },
+        { left: "71%", top: "53%", rot: "2.6deg" }
+      ];
+
+      // Web of crimson & cotton threads connecting related notes
+      const connections = [
+        [0, 1, 28],
+        [1, 2, 26],
+        [0, 3, 34],
+        [1, 3, 38],
+        [1, 4, 30],
+        [2, 4, 36],
+        [2, 5, 32],
+        [3, 4, 26],
+        [4, 5, 28]
+      ];
+
+      function getPinCoords(note) {
+        const arenaRect = arena.getBoundingClientRect();
+        const pin = note.querySelector(".pushpin");
+        const pinRect = pin.getBoundingClientRect();
+        return {
+          x: pinRect.left - arenaRect.left + pinRect.width / 2,
+          y: pinRect.top - arenaRect.top + pinRect.height / 2
+        };
+      }
+
+      function renderDhaagaStrings() {
+        const coords = notes.map(getPinCoords);
+        let markup = "";
+
+        connections.forEach(([fromIdx, toIdx, sag]) => {
+          const p1 = coords[fromIdx];
+          const p2 = coords[toIdx];
+          if (!p1 || !p2) return;
+
+          const midX = (p1.x + p2.x) / 2;
+          const midY = (p1.y + p2.y) / 2 + sag;
+
+          // 1. Soft paper drop-shadow under thread
+          markup += `<path d="M ${p1.x.toFixed(1)} ${(p1.y + 4).toFixed(1)} Q ${midX.toFixed(1)} ${(midY + 6).toFixed(1)} ${p2.x.toFixed(1)} ${(p2.y + 4).toFixed(1)}" class="dhaaga-shadow" />`;
+          // 2. Deep crimson thread
+          markup += `<path d="M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}" class="dhaaga-crimson" />`;
+          // 3. Intertwined natural cotton twine highlight
+          markup += `<path d="M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}" class="dhaaga-twine" />`;
+        });
+
+        svg.innerHTML = markup;
+      }
+
+      // Pointer drag handlers so user can pull any sticky note and watch the dhaaga move
+      let activeNote = null;
+      let startX = 0;
+      let startY = 0;
+      let origLeft = 0;
+      let origTop = 0;
+
+      notes.forEach((note) => {
+        note.addEventListener("pointerdown", (e) => {
+          activeNote = note;
+          activeNote.classList.add("is-dragging");
+          activeNote.setPointerCapture(e.pointerId);
+
+          const arenaRect = arena.getBoundingClientRect();
+          const noteRect = activeNote.getBoundingClientRect();
+
+          startX = e.clientX;
+          startY = e.clientY;
+          origLeft = noteRect.left - arenaRect.left;
+          origTop = noteRect.top - arenaRect.top;
+        });
+
+        note.addEventListener("pointermove", (e) => {
+          if (!activeNote || activeNote !== note) return;
+
+          const arenaRect = arena.getBoundingClientRect();
+          const maxLeft = arenaRect.width - activeNote.offsetWidth - 8;
+          const maxTop = arenaRect.height - activeNote.offsetHeight - 8;
+
+          const nextLeft = Math.min(Math.max(8, origLeft + (e.clientX - startX)), Math.max(8, maxLeft));
+          const nextTop = Math.min(Math.max(8, origTop + (e.clientY - startY)), Math.max(8, maxTop));
+
+          activeNote.style.left = `${nextLeft}px`;
+          activeNote.style.top = `${nextTop}px`;
+          renderDhaagaStrings();
+        });
+
+        function endDrag(e) {
+          if (!activeNote || activeNote !== note) return;
+          activeNote.classList.remove("is-dragging");
+          if (activeNote.hasPointerCapture(e.pointerId)) {
+            activeNote.releasePointerCapture(e.pointerId);
+          }
+          activeNote = null;
+          renderDhaagaStrings();
+        }
+
+        note.addEventListener("pointerup", endDrag);
+        note.addEventListener("pointercancel", endDrag);
+      });
+
+      resetBtn.addEventListener("click", () => {
+        notes.forEach((note, idx) => {
+          const pos = initialPositions[idx];
+          note.style.left = pos.left;
+          note.style.top = pos.top;
+          note.style.transform = `rotate(${pos.rot})`;
+        });
+        requestAnimationFrame(renderDhaagaStrings);
+      });
+
+      function redrawAllStrings() {
+        drawMiniDhaaga();
+        renderDhaagaStrings();
+      }
+
+      window.addEventListener("resize", redrawAllStrings);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(redrawAllStrings);
+      }
+      requestAnimationFrame(redrawAllStrings);
+      setTimeout(redrawAllStrings, 250);
+    })();
+
+    /* ==========================================================================
+       4. Interactive 3D Tilt on Featured Book Cover
+       ========================================================================== */
+    (function initBookTilt() {
+      const cover = document.getElementById("tiltBookCover");
+      if (!cover || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      cover.addEventListener("mousemove", (e) => {
+        const rect = cover.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        cover.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 14}deg) translateY(-4px)`;
+      });
+
+      cover.addEventListener("mouseleave", () => {
+        cover.style.transform = "rotateY(0deg) rotateX(0deg) translateY(0)";
+      });
+    })();
+
+    /* ==========================================================================
+       5. Interactive 14-Volume Library Shelf
+       ========================================================================== */
+    (function initShelf() {
+      const books = [
+        {
+          title: "Aspiring Child",
+          height: 282,
+          color: "#7a1b28",
+          note: "Aspiring Child: A Biography of Mary W. Shelley in Sonnets — 100 sonnets written as letters to Mary Shelley. Spanish edition: “Niña de nobles anhelos.”",
+          linkText: "View featured edition",
+          linkHref: "#latest"
+        },
+        {
+          title: "The Strophes of Job",
+          height: 256,
+          color: "#253442",
+          note: "The Strophes of Job — From the collected works of Ted Morrissey (novelist, poet, scholar, educator, theorist).",
+          linkText: "Inquire about this title",
+          linkHref: "#contact"
+        },
+        {
+          title: "Delta of Cassiopeia",
+          height: 270,
+          color: "#273b36",
+          note: "Delta of Cassiopeia — From the collected works of Ted Morrissey (novelist, poet, scholar, educator, theorist).",
+          linkText: "Inquire about this title",
+          linkHref: "#contact"
+        },
+        {
+          title: "On the Whale Road",
+          height: 248,
+          color: "#433128",
+          note: "On the Whale Road — From the collected works of Ted Morrissey (novelist, poet, scholar, educator, theorist).",
+          linkText: "Inquire about this title",
+          linkHref: "#contact"
+        },
+        {
+          title: "Beneath a Winter Noon",
+          height: 276,
+          color: "#2e3f4f",
+          note: "Beneath a Winter Noon — From the collected works of Ted Morrissey (novelist, poet, scholar, educator, theorist).",
+          linkText: "Inquire about this title",
+          linkHref: "#contact"
+        },
+        {
+          title: "The Artist Spoke",
+          height: 244,
+          color: "#57212b",
+          note: "The Artist Spoke — From the collected works of Ted Morrissey (novelist, poet, scholar, educator, theorist).",
+          linkText: "Inquire about this title",
+          linkHref: "#contact"
+        },
+        {
+          title: "First Kings and Other Stories",
+          height: 284,
+          color: "#3c2939",
+          note: "First Kings and Other Stories — From the collected works of Ted Morrissey (novelist, poet, scholar, educator, theorist).",
+          linkText: "Inquire about this title",
+          linkHref: "#contact"
+        },
+        {
+          title: "Mrs Saville",
+          height: 252,
+          color: "#22303c",
+          note: "Mrs Saville — From the collected works of Ted Morrissey (novelist, poet, scholar, educator, theorist).",
+          linkText: "Inquire about this title",
+          linkHref: "#contact"
+        },
+        {
+          title: "Crowsong for the Stricken",
+          height: 272,
+          color: "#26292f",
+          note: "Crowsong for the Stricken — From the collected works of Ted Morrissey (novelist, poet, scholar, educator, theorist).",
+          linkText: "Inquire about this title",
+          linkHref: "#contact"
+        },
+        {
+          title: "An Untimely Frost",
+          height: 246,
+          color: "#33454e",
+          note: "An Untimely Frost — From the collected works of Ted Morrissey (novelist, poet, scholar, educator, theorist).",
+          linkText: "Inquire about this title",
+          linkHref: "#contact"
+        },
+        {
+          title: "Weeping with an Ancient God",
+          height: 280,
+          color: "#5c2724",
+          note: "Weeping with an Ancient God — From the collected works of Ted Morrissey (novelist, poet, scholar, educator, theorist).",
+          linkText: "Inquire about this title",
+          linkHref: "#contact"
+        },
+        {
+          title: "Figures in Blue",
+          height: 250,
+          color: "#1e3246",
+          note: "Figures in Blue — From the collected works of Ted Morrissey (novelist, poet, scholar, educator, theorist).",
+          linkText: "Inquire about this title",
+          linkHref: "#contact"
+        },
+        {
+          title: "Men of Winter",
+          height: 264,
+          color: "#383d42",
+          note: "Men of Winter — From the collected works of Ted Morrissey (novelist, poet, scholar, educator, theorist).",
+          linkText: "Inquire about this title",
+          linkHref: "#contact"
+        },
+        {
+          title: "The Beowulf Poet and His Real Monsters",
+          height: 288,
+          color: "#4b3828",
+          note: "The Beowulf Poet and His Real Monsters — From the collected works of Ted Morrissey (novelist, poet, scholar, educator, theorist).",
+          linkText: "Inquire about this title",
+          linkHref: "#contact"
+        }
+      ];
+
+      const row = document.getElementById("spinesRow");
+      const noteMeta = document.getElementById("noteMeta");
+      const noteTitle = document.getElementById("noteTitle");
+      const noteBody = document.getElementById("noteBody");
+      const noteLink = document.getElementById("noteLink");
+
+      function selectBook(index) {
+        const buttons = row.querySelectorAll(".book-spine");
+        buttons.forEach((btn, idx) => {
+          const active = idx === index;
+          btn.classList.toggle("is-selected", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+
+        const book = books[index];
+        const num = String(index + 1).padStart(2, "0");
+        noteMeta.textContent = `Volume ${num} of 14`;
+        noteTitle.textContent = book.title;
+        noteBody.textContent = book.note;
+        noteLink.textContent = book.linkText;
+        noteLink.href = book.linkHref;
+      }
+
+      books.forEach((book, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "book-spine" + (index === 0 ? " is-selected" : "");
+        btn.style.height = `${book.height}px`;
+        btn.style.setProperty("--spine-bg", book.color);
+        btn.setAttribute("aria-pressed", String(index === 0));
+        btn.setAttribute("aria-label", `${book.title} — select spine`);
+
+        const label = document.createElement("span");
+        label.className = "spine-title";
+        label.textContent = book.title;
+
+        btn.appendChild(label);
+        btn.addEventListener("click", () => selectBook(index));
+        row.appendChild(btn);
+      });
+    })();
+
+    /* ==========================================================================
+       6. Writer's Parlor — Three Interactive Literary Games
+       ========================================================================== */
+    (function initWritersParlor() {
+      const tabs = document.querySelectorAll(".game-tab");
+      const panels = document.querySelectorAll(".game-panel");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.getAttribute("data-game");
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          panels.forEach((p) => {
+            p.classList.toggle("is-active", p.id === `panel-${target}`);
+          });
+        });
+      });
+
+      const proofs = [
+        {
+          tokens: [
+            { text: "Across the frozen prairie, ", target: false },
+            { text: "the wind was very cold", target: true, revision: "January bit like unannealed iron" },
+            { text: " against the parlor windowpane.", target: false }
+          ],
+          note: "Replaced flat telling (“very cold”) with concrete sensory cadence."
+        },
+        {
+          tokens: [
+            { text: "In her midnight notebook, ", target: false },
+            { text: "grief made her write sad words", target: true, revision: "trauma was your co-author and every pen-stroke bled shades of pain" },
+            { text: " by tallow candlelight.", target: false }
+          ],
+          note: "Restored the vivid metaphorical cadence of Aspiring Child."
+        },
+        {
+          tokens: [
+            { text: "The old scholar ", target: false },
+            { text: "walked slowly into the library", target: true, revision: "drifted like dust between the folio stacks" },
+            { text: " before dawn broke.", target: false }
+          ],
+          note: "Replaced weak adverbial phrasing with atmospheric imagery."
+        },
+        {
+          tokens: [
+            { text: "At the edge of the fen, ", target: false },
+            { text: "crows made loud noises in the trees", target: true, revision: "crowsong rattled through the black-ribbed oaks" },
+            { text: " as snow began to fall.", target: false }
+          ],
+          note: "Sharpened generic sound into Gothic acoustic texture."
+        }
+      ];
+
+      let proofIdx = 0;
+      let editorScore = 0;
+      const clearedSet = new Set();
+
+      const sentenceEl = document.getElementById("editorSentence");
+      const feedbackEl = document.getElementById("editorFeedback");
+      const scoreEl = document.getElementById("editorScore");
+      const totalEl = document.getElementById("editorTotal");
+      const nextProofBtn = document.getElementById("nextProofBtn");
+      totalEl.textContent = proofs.length;
+
+      function renderProof() {
+        const item = proofs[proofIdx];
+        sentenceEl.innerHTML = "";
+        feedbackEl.textContent = clearedSet.has(proofIdx)
+          ? `✓ Cleared: ${item.note}`
+          : "Tap the weak phrase to revise it with yellow highlighter.";
+
+        item.tokens.forEach((tok) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "proof-token";
+          if (tok.target && clearedSet.has(proofIdx)) {
+            btn.textContent = tok.revision;
+            btn.classList.add("is-fixed");
+          } else {
+            btn.textContent = tok.text;
+          }
+
+          btn.addEventListener("click", () => {
+            if (tok.target) {
+              btn.textContent = tok.revision;
+              btn.classList.add("is-fixed");
+              if (!clearedSet.has(proofIdx)) {
+                clearedSet.add(proofIdx);
+                editorScore += 1;
+                scoreEl.textContent = editorScore;
+              }
+              feedbackEl.innerHTML = `<strong>Editor’s Note:</strong> ${item.note}`;
+            } else {
+              btn.classList.remove("is-wrong");
+              void btn.offsetWidth;
+              btn.classList.add("is-wrong");
+              feedbackEl.textContent = "That phrase holds its cadence — look for the flat, uncrafted wording.";
+            }
+          });
+
+          sentenceEl.appendChild(btn);
+        });
+      }
+
+      nextProofBtn.addEventListener("click", () => {
+        proofIdx = (proofIdx + 1) % proofs.length;
+        renderProof();
+      });
+
+      renderProof();
+
+      const stanzas = [
+        {
+          lines: [
+            "Dear Mary, by Geneva’s silver lake,",
+            "You shaped a creature out of storm and clay,",
+            "While ghosts of every loss remained awake"
+          ],
+          choices: [
+            { text: "And shadowed every word you dared to say.", correct: true },
+            { text: "And went outside to enjoy a sunny day.", correct: false },
+            { text: "Before the morning carriage drove away.", correct: false }
+          ]
+        },
+        {
+          lines: [
+            "No laurel crowns the solitary desk,",
+            "Where winter presses frost against the glass,",
+            "Yet ink redeems the haunted and grotesque"
+          ],
+          choices: [
+            { text: "And holds the fleeting hours as they pass.", correct: true },
+            { text: "While busy crowds go walking on the grass.", correct: false },
+            { text: "Until the semester is finally done at last.", correct: false }
+          ]
+        },
+        {
+          lines: [
+            "A hundred letters folded into rhyme,",
+            "Each metered breath a lamp against the night,",
+            "To answer back the silences of time"
+          ],
+          choices: [
+            { text: "And turn the darkest memory to light.", correct: true },
+            { text: "With paper clips and folders neatly bright.", correct: false },
+            { text: "Before the inkwell dries out of sight.", correct: false }
+          ]
+        }
+      ];
+
+      let stanzaIdx = 0;
+      let sonnetScore = 0;
+      const completedStanzas = new Set();
+
+      const promptLinesEl = document.getElementById("sonnetPromptLines");
+      const chosenLineEl = document.getElementById("sonnetChosenLine");
+      const optionsEl = document.getElementById("sonnetOptions");
+      const sonnetFeedbackEl = document.getElementById("sonnetFeedback");
+      const sonnetScoreEl = document.getElementById("sonnetScore");
+      const sonnetTotalEl = document.getElementById("sonnetTotal");
+      const nextSonnetBtn = document.getElementById("nextSonnetBtn");
+      sonnetTotalEl.textContent = stanzas.length;
+
+      function renderSonnet() {
+        const s = stanzas[stanzaIdx];
+        promptLinesEl.innerHTML = s.lines.join("<br>");
+        chosenLineEl.textContent = "Select the closing iambic line below…";
+        sonnetFeedbackEl.textContent = "";
+        optionsEl.innerHTML = "";
+
+        s.choices.forEach((choice) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sonnet-choice";
+          btn.textContent = choice.text;
+
+          btn.addEventListener("click", () => {
+            if (choice.correct) {
+              btn.classList.add("is-correct");
+              chosenLineEl.innerHTML = `<span class="hl-yellow is-lit">${choice.text}</span>`;
+              if (!completedStanzas.has(stanzaIdx)) {
+                completedStanzas.add(stanzaIdx);
+                sonnetScore += 1;
+                sonnetScoreEl.textContent = sonnetScore;
+              }
+              sonnetFeedbackEl.innerHTML = "<strong>Fine cadence!</strong> Rhyme and iambic pulse locked into place.";
+            } else {
+              btn.classList.add("is-incorrect");
+              sonnetFeedbackEl.textContent = "Listen to the rhyme and Gothic tone of line two — try another closing line.";
+            }
+          });
+
+          optionsEl.appendChild(btn);
+        });
+      }
+
+      nextSonnetBtn.addEventListener("click", () => {
+        stanzaIdx = (stanzaIdx + 1) % stanzas.length;
+        renderSonnet();
+      });
+
+      renderSonnet();
+
+      const settings = [
+        "A snowbound Illinois farmhouse after midnight",
+        "The upper gallery of a candlelit university archive",
+        "A fog-wrapped ferry crossing a winter river",
+        "A quiet study overlooking a frozen churchyard",
+        "A Villa Diodati balcony during a summer tempest"
+      ];
+
+      const artifacts = [
+        "An unsent 1818 letter folded inside a quarto",
+        "A cracked wax seal stamped with unfamiliar initials",
+        "A margin-annotated novel left on an empty train",
+        "A brass fountain pen still wet with crimson ink",
+        "A sheaf of numbered sonnets bound in black ribbon"
+      ];
+
+      const tensions = [
+        "Two versions of the same memory refuse to match",
+        "The narrator realizes the biographer is writing about them",
+        "A long-lost manuscript answers a question never asked aloud",
+        "Every revision alters a real event in the town outside",
+        "A student discovers the professor’s fiction is a confession"
+      ];
+
+      const reelSetting = document.getElementById("reelSetting");
+      const reelArtifact = document.getElementById("reelArtifact");
+      const reelTension = document.getElementById("reelTension");
+      const spinReelsBtn = document.getElementById("spinReelsBtn");
+      const copyPromptBtn = document.getElementById("copyPromptBtn");
+
+      spinReelsBtn.addEventListener("click", () => {
+        let ticks = 0;
+        const interval = setInterval(() => {
+          reelSetting.textContent = settings[Math.floor(Math.random() * settings.length)];
+          reelArtifact.textContent = artifacts[Math.floor(Math.random() * artifacts.length)];
+          reelTension.textContent = tensions[Math.floor(Math.random() * tensions.length)];
+          ticks += 1;
+          if (ticks >= 8) clearInterval(interval);
+        }, 55);
+      });
+
+      copyPromptBtn.addEventListener("click", async () => {
+        const promptText = `Story Seed — Setting: ${reelSetting.textContent}. Artifact: ${reelArtifact.textContent}. Tension: ${reelTension.textContent}.`;
+        try {
+          await navigator.clipboard.writeText(promptText);
+          copyPromptBtn.textContent = "Copied seed!";
+          setTimeout(() => { copyPromptBtn.textContent = "Copy story seed"; }, 2000);
+        } catch (_err) {
+          copyPromptBtn.textContent = "Seed ready above";
+        }
+      });
+    })();
+
+    /* ==========================================================================
+       7. Copy Email Convenience Button
+       ========================================================================== */
+    (function initCopyEmail() {
+      const btn = document.getElementById("copyEmailBtn");
+      const email = "jtedmorrissey@gmail.com";
+
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = "Copy address"; }, 2200);
+        } catch (_err) {
+          btn.textContent = email;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
